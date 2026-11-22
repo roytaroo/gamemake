@@ -1,0 +1,97 @@
+# gamemake — AI生成アセットで作る2Dサンドボックスゲーム（Unity）
+
+このリポジトリは「ChatGPTで生成したスプライトシート → 自動切り出し → Unity 2Dで実装」までを
+Claude Code が Unity MCP 経由で自動で進めるためのキットです。
+ユーザー（だいき）は画像生成だけを手動で行います。返答は日本語で、ユーザーは「だいき」と呼ぶ。
+
+## フォルダ構成
+
+| パス | 内容 |
+|---|---|
+| `art/raw/<category>/*.png` | ChatGPTで生成した元画像（だいきが入れる）。category = player, enemies, items, tiles, furniture, ui, effects, backgrounds |
+| `art/sliced/` | `tools/slice_sprites.py` の出力（生成物、git管理外） |
+| `art/labels/<category>/<sheet>.json` | 切り出した素材の名前・アニメ定義（Claudeが書く） |
+| `art/slice_config.json` | シートごとの切り出しパラメータ上書き |
+| `tools/` | Pythonツール（切り出し・ラベル適用） |
+| `unity-kit/Assets/` | Unity に入れるエディタ拡張の原本（setup で `Game/Assets/` にコピー済み） |
+| `Game/` | Unity プロジェクト本体（Unity Hub で Universal 2D テンプレートから作成） |
+| `Game/Assets/Art/` | **ツール管理領域**。`apply_labels.py` が上書き・削除するので手で編集しない |
+| `Game/Assets/Scripts/` | ゲームのC#コード |
+| `docs/GAME_DESIGN.md` | ゲーム仕様（実装はこれに従う） |
+| `PROGRESS.md` | フェーズの進捗と次にやること（毎フェーズ更新） |
+| `MISSING_ASSETS.md` | 足りない素材のリスト（だいきが追加生成する） |
+
+## 絶対ルール
+
+1. **仮素材の禁止**: 単色の四角・円、Unity標準スプライト、シート画像の丸ごと使用、雑な切り抜きは禁止。
+   見た目は必ず `Game/Assets/Art/` の切り出し済みスプライトを使う。
+2. **足りない素材があっても止まらない**: `MISSING_ASSETS.md` に「名前・用途・必要フレーム数」を追記し、
+   `prompts/chatgpt/requests/` にその素材用の ChatGPT プロンプトを作ってから、
+   一時的に最も近い既存スプライトで代用して先へ進む（代用したことも MISSING_ASSETS.md に書く）。
+3. **ドット絵の表示設定**: Point Filter / 圧縮なし / ミップマップなし / PPU=16。
+   `PixelArtImporter.cs` が自動設定するので、Art 以下の Import Settings を手で変えない。
+   カメラは Pixel Perfect Camera（Assets PPU 16、Reference Resolution 480×270、Upscale Render Texture ON）。
+4. **スケールの基準**: 1タイル = 16px = 1 Unity unit。プレイヤーの身長は約 2.6〜3 タイル（42〜48px）。
+   素材の大きさがシート間でばらつく場合はラベルの `resize` で揃える（コード側でスケールしない）。
+5. **オリジナリティ**: 既存ゲーム（テラリア等）の固有名・ボス・キャラクター・UIデザインを再現しない。
+   名前と見た目はオリジナルにする。
+6. **検証してから次へ**: 各フェーズの最後に「コンソールのエラー0・Play Modeで動作確認・スクリーンショット確認」
+   をしてから PROGRESS.md を更新し、git commit する。
+7. Unity のシーン・Prefab・ScriptableObject は可能な限り MCP 経由のエディタ操作か、エディタ拡張コードで作る。
+   `.unity` / `.prefab` の YAML を手で書かない。
+
+## 素材パイプライン
+
+Windows の Bash（Git Bash）では `python` が無ければ `py -3` を使う。
+
+```bash
+python tools/slice_sprites.py --all                 # 全シートを切り出し
+python tools/slice_sprites.py art/raw/enemies/a.png --gap 2   # 1枚だけ・パラメータ指定で再実行
+python tools/apply_labels.py --check                # ラベル検証
+python tools/apply_labels.py                        # Game/Assets/Art へ書き出し
+```
+
+その後 Unity でメニュー **GameKit > Reimport Art** → **GameKit > Build Animation Clips** を実行
+（MCPでメニュー実行ができない場合は `AnimationClipBuilder.BatchBuild()` を呼ぶ）。
+
+### ラベル付けの手順（最重要）
+
+1. `art/sliced/<category>/<sheet>/contact.png`（行ごとの一覧）と `boxes.png`（元画像に枠と番号）を
+   **必ず Read ツールで画像として見る**。`manifest.json` で各スプライトの行・列・サイズを確認。
+2. 切り出しの問題を直す:
+   - 1つの素材が複数に割れている（剣の軌跡、粒子、離れたパーツ）→ ラベルで `"r03c01+r03c02"` と合成
+   - 2つの素材がくっついている → `art/slice_config.json` でそのシートの `tol` を下げる / `gap` を0にして再切り出し
+   - 背景の残り・にじみ → `tol` を上げる / `bg` を明示
+   - 縮小倍率（scale）がおかしい（素材がつぶれる・大きすぎる）→ `scale` を明示
+3. 行ごとに「何の素材か」「アニメなら何フレーム目までが何の動きか」を判断し、
+   `art/labels/<category>/<sheet>.json` を書く（書式は `tools/apply_labels.py` の先頭コメント）。
+   - 名前は英小文字スネークケース: `player_run`, `slime_green_hop`, `ore_copper`, `heart_half`
+   - アニメのフレーム順は左→右が基本だが、絵を見て動きとして正しい順番か確認する
+   - 1行に複数のアニメが並ぶことが多い（例: 待機4枚＋歩き6枚）。絵を見て区切る
+   - fps目安: 待機6 / 歩き・走り10〜12 / 攻撃14〜18（loop:false）/ 死亡10（loop:false）/ 炎・たいまつ8
+4. `apply_labels.py` を実行し、出力された PNG を何枚か Read して、向き・揃い・欠けが無いか確認。
+5. `docs/ART_CATALOG.md` に「名前 → 用途」の一覧を書く（以降の実装はこの名前で参照）。
+
+## Unity 実装の方針
+
+- Unity 6 / URP 2D（Universal 2D テンプレート）/ 新 Input System。
+- コードは `Game/Assets/Scripts/<領域>/`（World, Player, Items, Combat, Enemies, UI, Interactables, Effects, Core）。
+  名前空間 `Game.<領域>`。
+- データは ScriptableObject（ItemData, RecipeData, EnemyData, TileData）で定義し、`Game/Assets/Data/` に置く。
+- Sorting Layer: Background, Tiles, Interactables, Items, Characters, Effects, UI の順。
+- Collider は見た目に合わせる: プレイヤーは足元に合わせた CapsuleCollider2D（体の幅の約60%）、
+  敵は種類ごとに調整、ドロップアイテムは小さめの CircleCollider2D。
+- 物理: プレイヤーと敵は Rigidbody2D（Continuous、回転固定）、地形は TilemapCollider2D + CompositeCollider2D。
+- 状態で見た目が変わるUIは必ず対応スプライトに差し替える（ハート満/半/空、マナ星、選択中スロット等）。
+
+## 動作確認のやり方
+
+- MCP で Play Mode に入り、コンソールログとスクリーンショットを取得して確認する。
+- 入力の自動テストが難しい場合は、`Game/Assets/Scripts/Core/DebugAutoPlay.cs` のような
+  デバッグ用自動操作（右に歩く・ジャンプ・採掘を数秒ずつ）を作って確認してよい（ビルドには含めない）。
+- 目視で「仮素材が出ていないか」「ドットがぼやけていないか」「キャラが浮いていないか」を必ず見る。
+
+## Git
+
+- 各フェーズ完了時に `git add -A && git commit -m "Phase N: ..."`。
+- `Game/Library`, `Game/Temp`, `Game/Logs`, `Game/UserSettings`, `art/sliced` はコミットしない（.gitignore 済み）。
