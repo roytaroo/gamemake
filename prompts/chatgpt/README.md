@@ -1,28 +1,30 @@
-# ChatGPT 素材生成プロンプト集
+# ChatGPT で素材を一気に生成する
 
-## 使い方
+1. ChatGPT で新しいチャットを開き、[`ALL_IN_ONE.md`](ALL_IN_ONE.md) の「ここから」〜「ここまで」を丸ごと貼って送る。
+2. 12枚の画像ができたら、下の表のとおりの **フォルダとファイル名** で保存する。
 
-1. ChatGPT で **新しいチャット** を開き、`00_common.md` の内容を最初に送る（ルールの共有）。
-2. 続けて `01_player.md` を送る → 画像ができたら保存。
-3. **2枚目以降は、1枚目（プレイヤー）の画像を添付して**「この画像と同じ画風・同じドットの大きさで」と送る。
-   （画風とサイズをそろえるため。プロンプトにも書いてあります）
-4. 保存した画像を `art/raw/<カテゴリ>/` に入れる。ファイル名は自由（英数字推奨）。
+| # | 内容 | 保存先 |
+|---|---|---|
+| 1 | プレイヤー | `art/raw/player/01_player.png` |
+| 2 | 夜の敵 | `art/raw/enemies/02_enemies.png` |
+| 3 | ボス | `art/raw/enemies/03_bosses.png` |
+| 4 | 道具・武器 | `art/raw/items/04_tools.png` |
+| 5 | 素材・食べ物 | `art/raw/items/05_materials.png` |
+| 6 | パワーアップ | `art/raw/items/06_powerups.png` |
+| 7 | 地形タイル | `art/raw/tiles/07_tiles.png` |
+| 8 | 設置物 | `art/raw/furniture/08_furniture.png` |
+| 9 | UI | `art/raw/ui/09_ui.png` |
+| 10 | エフェクト | `art/raw/effects/10_effects.png` |
+| 11 | 空（3段） | `art/raw/backgrounds/11_sky.png` |
+| 12 | 地下 | `art/raw/backgrounds/12_cave.png` |
 
-| ファイル | 保存先 |
-|---|---|
-| 01_player.md | `art/raw/player/` |
-| 02_enemies_a.md, 03_enemies_b.md | `art/raw/enemies/` |
-| 04_tools_weapons.md, 05_materials.md | `art/raw/items/` |
-| 06_tiles.md | `art/raw/tiles/` |
-| 07_furniture.md | `art/raw/furniture/` |
-| 08_ui.md | `art/raw/ui/` |
-| 09_effects.md | `art/raw/effects/` |
-| 10_backgrounds.md | `art/raw/backgrounds/`（4枚に分けて生成） |
+ファイル名は多少違っても動きます（11 の空だけは名前を `11_sky.png` にしてください。3段に分割する設定が付いています）。
 
-## うまくいかないとき
+## 一度で全部出なかったら
+- 途中で止まった → 「続きの◯枚目から最後まで作って」
+- 1枚だけおかしい → 「◯枚目だけ作り直して。文字は描かず、背景はマゼンタ単色で」
+- 後半の質が落ちた → 「◯枚目から、1枚目と同じ画風・同じドットの大きさで作り直して」
 
-- **文字やラベルが描かれた** → 「文字・数字・ラベルを一切描かないで」と言って再生成
-- **背景がマゼンタ単色じゃない（グラデーション、床、影）** → 「背景は #FF00FF の完全な単色、影も床も無し」と再生成
-- **素材同士がくっついている** → 「素材同士の間隔をもっと広く。どれも重ならないように」
-- **途中で画風が変わる** → 1枚目の画像を添付し直す
-- 足りない素材は、Claude が `prompts/chatgpt/requests/` に追加のプロンプトを作ってくれます
+## 素材を後から足すとき
+Claude が `MISSING_ASSETS.md` に足りない素材、`prompts/chatgpt/requests/` に追加用プロンプトを書きます。
+生成した画像を `art/raw/<カテゴリ>/` に入れて、Claude Code で `/add-art` と打てば反映されます。

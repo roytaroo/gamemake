@@ -2,3 +2,4 @@
 *.ps1 text eol=crlf
 *.cs text eol=lf
 *.png binary
+*.ttf binary

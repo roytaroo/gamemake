@@ -1,0 +1,144 @@
+{
+ "entries": [
+  {
+   "id": "intro_01",
+   "en": "Oh! You're awake. Good. I thought you were dead.",
+   "ja": "おっ、目が覚めたか。よかった。死んでるかと思ったよ。"
+  },
+  {
+   "id": "intro_02",
+   "en": "My name is Rattle. I'm a skull. I talk. Don't ask.",
+   "ja": "おれはラトル。ドクロだ。しゃべる。理由は聞くな。"
+  },
+  {
+   "id": "intro_03",
+   "en": "Listen. When the sun goes down, they come.",
+   "ja": "いいか。日が沈むと、やつらが来る。"
+  },
+  {
+   "id": "intro_04",
+   "en": "Every night, there are more of them. And they get stronger.",
+   "ja": "毎晩、数が増える。しかも強くなる。"
+  },
+  {
+   "id": "intro_05",
+   "en": "If you die, that's it. No second chances. Well, almost none.",
+   "ja": "死んだら終わりだ。二度目はない。まあ、ほとんどな。"
+  },
+  {
+   "id": "intro_06",
+   "en": "First, punch a tree. Yes, really. Get some wood.",
+   "ja": "まずは木を殴れ。そう、本当に。木材を集めるんだ。"
+  },
+  {
+   "id": "tip_workbench",
+   "en": "You have wood! Now make a workbench. Press C to craft.",
+   "ja": "木材が手に入ったな！次は作業台を作れ。Cキーでクラフトだ。"
+  },
+  {
+   "id": "tip_pickaxe",
+   "en": "A pickaxe lets you dig. Dig down, and you'll find ore.",
+   "ja": "ツルハシがあれば掘れる。下に掘れば鉱石が見つかるぞ。"
+  },
+  {
+   "id": "tip_house",
+   "en": "Build walls before night. Monsters hate walls. So do I, actually.",
+   "ja": "夜までに壁を作れ。モンスターは壁が嫌いだ。実はおれもな。"
+  },
+  {
+   "id": "tip_food",
+   "en": "Your stomach is making noises. Eat something before you faint.",
+   "ja": "腹が鳴ってるぞ。倒れる前に何か食え。"
+  },
+  {
+   "id": "tip_stamina",
+   "en": "Out of breath? Stop running for a moment. Just a moment.",
+   "ja": "息切れか？少し走るのをやめろ。少しだけな。"
+  },
+  {
+   "id": "tip_chest",
+   "en": "See that chest? Pay some coins, and something good comes out.",
+   "ja": "あの宝箱が見えるか？コインを払えば、いい物が出てくる。"
+  },
+  {
+   "id": "tip_powerup",
+   "en": "Ooh, a power-up! The more you collect, the stronger you get.",
+   "ja": "おお、パワーアップだ！集めれば集めるほど強くなるぞ。"
+  },
+  {
+   "id": "tip_cursed",
+   "en": "That one is cursed. Strong, but dangerous. Your choice.",
+   "ja": "そいつは呪われている。強いが危険だ。選ぶのはおまえだ。"
+  },
+  {
+   "id": "tip_translate",
+   "en": "Can't read English? Press T. But try to read it first!",
+   "ja": "英語が読めない？Tを押せ。でもまずは読んでみろよ！"
+  },
+  {
+   "id": "night_warning",
+   "en": "The sun is going down. Get ready. They're coming.",
+   "ja": "日が沈むぞ。準備しろ。やつらが来る。"
+  },
+  {
+   "id": "night_start",
+   "en": "Here they come! Don't die! I mean it!",
+   "ja": "来たぞ！死ぬなよ！本気で言ってるからな！"
+  },
+  {
+   "id": "night_survived",
+   "en": "You made it through the night. I'm almost proud of you.",
+   "ja": "夜を乗り切ったな。ちょっとだけ誇らしいぜ。"
+  },
+  {
+   "id": "day_start",
+   "en": "A new day. The monsters are sleeping. Don't waste it.",
+   "ja": "新しい一日だ。モンスターは寝ている。無駄にするなよ。"
+  },
+  {
+   "id": "boss_warning",
+   "en": "Something big is coming tonight. I can feel it in my bones.",
+   "ja": "今夜は何か大きいのが来る。骨で感じるぜ。"
+  },
+  {
+   "id": "boss_mountain_appear",
+   "en": "The ground is shaking... The mountain is ANGRY!",
+   "ja": "地面が揺れてる…山が怒ってるぞ！"
+  },
+  {
+   "id": "boss_tree_appear",
+   "en": "That tree... it remembers you. Every tree you cut.",
+   "ja": "あの樹…おまえを覚えてる。おまえが切った木を全部な。"
+  },
+  {
+   "id": "boss_crow_appear",
+   "en": "Look up! Where did the moon go? Oh no.",
+   "ja": "上を見ろ！月はどこへ行った？まずいぞ。"
+  },
+  {
+   "id": "boss_defeated",
+   "en": "You beat it! You actually beat it! I knew you could. Kind of.",
+   "ja": "倒した！本当に倒したぞ！できると思ってた。たぶんな。"
+  },
+  {
+   "id": "low_hp",
+   "en": "You don't look good. Like, really not good.",
+   "ja": "顔色が悪いぞ。いや、本当にやばいぞ。"
+  },
+  {
+   "id": "death_01",
+   "en": "Well... that's the end. Want to try again?",
+   "ja": "まあ…ここまでだな。もう一回やるか？"
+  },
+  {
+   "id": "death_02",
+   "en": "You lasted longer than the last one. Not by much.",
+   "ja": "前のやつよりは長く生きたな。ちょっとだけ。"
+  },
+  {
+   "id": "death_03",
+   "en": "Don't worry. Everybody dies. Some people just die faster.",
+   "ja": "気にするな。誰だって死ぬ。早いか遅いかだけだ。"
+  }
+ ]
+}

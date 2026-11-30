@@ -1,14 +1,16 @@
-# gamemake — AI生成アセットで作る2Dサンドボックスゲーム（Unity）
+# gamemake — テラリア × Muck × 英語学習の2Dサバイバル（Unity）
 
 このリポジトリは「ChatGPTで生成したスプライトシート → 自動切り出し → Unity 2Dで実装」までを
-Claude Code が Unity MCP 経由で自動で進めるためのキットです。
+Claude Code が Unity MCP 経由で自動で進めるためのキットです。ゲーム仕様は `docs/GAME_DESIGN.md`。
 ユーザー（だいき）は画像生成だけを手動で行います。返答は日本語で、ユーザーは「だいき」と呼ぶ。
+だいきは別のUnityプロジェクトでも同じ Unity MCP を使っている。**操作対象が `Game` プロジェクトであることを
+最初に必ず確認し、別プロジェクトのエディタに繋がっていたら何も変更せずにだいきに伝える。**
 
 ## フォルダ構成
 
 | パス | 内容 |
 |---|---|
-| `art/raw/<category>/*.png` | ChatGPTで生成した元画像（だいきが入れる）。category = player, enemies, items, tiles, furniture, ui, effects, backgrounds |
+| `art/raw/<category>/*.png` | ChatGPTで生成した元画像（だいきが入れる）。対応表は `prompts/chatgpt/README.md` |
 | `art/sliced/` | `tools/slice_sprites.py` の出力（生成物、git管理外） |
 | `art/labels/<category>/<sheet>.json` | 切り出した素材の名前・アニメ定義（Claudeが書く） |
 | `art/slice_config.json` | シートごとの切り出しパラメータ上書き |
@@ -16,7 +18,9 @@ Claude Code が Unity MCP 経由で自動で進めるためのキットです。
 | `unity-kit/Assets/` | Unity に入れるエディタ拡張の原本（setup で `Game/Assets/` にコピー済み） |
 | `Game/` | Unity プロジェクト本体（Unity Hub で Universal 2D テンプレートから作成） |
 | `Game/Assets/Art/` | **ツール管理領域**。`apply_labels.py` が上書き・削除するので手で編集しない |
-| `Game/Assets/Scripts/` | ゲームのC#コード |
+| `Game/Assets/Scripts/` | ゲームのC#コード（`Core/` に GameDB・Lang・BilingualText が入っている） |
+| `Game/Assets/Resources/Data/*.json` | **ゲームデータの正本**（アイテム・レシピ・パワーアップ・敵・会話・UI文言。英語と日本語） |
+| `Game/Assets/Fonts/` | DotGothic16（日本語対応ドットフォント、OFL） |
 | `docs/GAME_DESIGN.md` | ゲーム仕様（実装はこれに従う） |
 | `PROGRESS.md` | フェーズの進捗と次にやること（毎フェーズ更新） |
 | `MISSING_ASSETS.md` | 足りない素材のリスト（だいきが追加生成する） |
@@ -33,11 +37,17 @@ Claude Code が Unity MCP 経由で自動で進めるためのキットです。
    カメラは Pixel Perfect Camera（Assets PPU 16、Reference Resolution 480×270、Upscale Render Texture ON）。
 4. **スケールの基準**: 1タイル = 16px = 1 Unity unit。プレイヤーの身長は約 2.6〜3 タイル（42〜48px）。
    素材の大きさがシート間でばらつく場合はラベルの `resize` で揃える（コード側でスケールしない）。
-5. **オリジナリティ**: 既存ゲーム（テラリア等）の固有名・ボス・キャラクター・UIデザインを再現しない。
+5. **英語学習ルール**: 画面に出る文字はすべて `Resources/Data/*.json` の `en` / `ja` から `BilingualText` で表示する。
+   C# に表示用の英語・日本語を直書きしない。新しい文言が必要なら JSON に追加（英語は中学レベルの短文＋ひとボケ、
+   日本語訳も必ず付ける）。アイテム名は「形容詞＋名詞」の癖のある名前にする。
+6. **スプライト名 = データの id**: アイテムのアイコンは items.json の `id`（例 `pickaxe_wood`, `ore_copper`）、
+   パワーアップは `pu_*`、敵アニメは `<敵id>_<動き>`（例 `shadow_slime_hop`, `boss_tree_attack`）、
+   設置物は `<id>` / `<id>_open` / `<id>_loop` で命名する。コードはこの名前でスプライトを引く。
+7. **オリジナリティ**: 既存ゲーム（テラリア等）の固有名・ボス・キャラクター・UIデザインを再現しない。
    名前と見た目はオリジナルにする。
-6. **検証してから次へ**: 各フェーズの最後に「コンソールのエラー0・Play Modeで動作確認・スクリーンショット確認」
+8. **検証してから次へ**: 各フェーズの最後に「コンソールのエラー0・Play Modeで動作確認・スクリーンショット確認」
    をしてから PROGRESS.md を更新し、git commit する。
-7. Unity のシーン・Prefab・ScriptableObject は可能な限り MCP 経由のエディタ操作か、エディタ拡張コードで作る。
+9. Unity のシーン・Prefab・ScriptableObject は可能な限り MCP 経由のエディタ操作か、エディタ拡張コードで作る。
    `.unity` / `.prefab` の YAML を手で書かない。
 
 ## 素材パイプライン
@@ -77,7 +87,9 @@ python tools/apply_labels.py                        # Game/Assets/Art へ書き�
 - Unity 6 / URP 2D（Universal 2D テンプレート）/ 新 Input System。
 - コードは `Game/Assets/Scripts/<領域>/`（World, Player, Items, Combat, Enemies, UI, Interactables, Effects, Core）。
   名前空間 `Game.<領域>`。
-- データは ScriptableObject（ItemData, RecipeData, EnemyData, TileData）で定義し、`Game/Assets/Data/` に置く。
+- アイテム・レシピ・パワーアップ・敵・文言は `Resources/Data/*.json` を `Game.Core.GameDB` で読む（ScriptableObject に二重管理しない）。
+  タイルの硬さ等のゲーム内部だけで使う設定は ScriptableObject（`Game/Assets/Data/`）でよい。
+- UI は uGUI + TextMeshPro。フォントは DotGothic16 から TMP Font Asset（Dynamic）を作り、Point Filter 相当でくっきり表示する。
 - Sorting Layer: Background, Tiles, Interactables, Items, Characters, Effects, UI の順。
 - Collider は見た目に合わせる: プレイヤーは足元に合わせた CapsuleCollider2D（体の幅の約60%）、
   敵は種類ごとに調整、ドロップアイテムは小さめの CircleCollider2D。

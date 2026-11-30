@@ -45,8 +45,19 @@ else {
 Step "4. Unity プロジェクト (Game フォルダ)"
 $game = Join-Path $Root "Game"
 if (Test-Path (Join-Path $game "Assets")) {
-    Copy-Item -Path (Join-Path $Root "unity-kit\Assets\*") -Destination (Join-Path $game "Assets") -Recurse -Force
-    Ok "GameKit エディタ拡張を Game\Assets にコピーしました"
+    $src = Join-Path $Root "unity-kit\Assets"
+    $dst = Join-Path $game "Assets"
+    $copied = 0; $kept = 0
+    Get-ChildItem -Path $src -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($src.Length + 1)
+        $to = Join-Path $dst $rel
+        # データ(JSON)はゲーム側で編集されるので、既にあれば上書きしない。ツール類は常に最新にする
+        if ((Test-Path $to) -and $rel -like "Resources\Data\*") { $kept++; return }
+        New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
+        Copy-Item -Path $_.FullName -Destination $to -Force
+        $copied++
+    }
+    Ok "キット（エディタ拡張・翻訳システム・ゲームデータ・フォント）を Game\Assets にコピー: $copied 件（既存データ保持 $kept 件）"
     $ver = Join-Path $game "ProjectSettings\ProjectVersion.txt"
     if (Test-Path $ver) { Ok ((Get-Content $ver | Select-Object -First 1)) }
 } else {

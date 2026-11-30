@@ -1,0 +1,277 @@
+{
+ "enemies": [
+  {
+   "id": "shadow_slime",
+   "sprite": "shadow_slime",
+   "en_name": "Hungry Shadow Slime",
+   "ja_name": "腹ぺこの影スライム",
+   "en_desc": "It eats everything. It is still hungry.",
+   "ja_desc": "何でも食べる。それでもまだ腹ぺこ。",
+   "hp": 20,
+   "damage": 6,
+   "speed": 2.5,
+   "first_day": 1,
+   "is_boss": false,
+   "drops": [
+    {
+     "id": "goo",
+     "min": 1,
+     "max": 3,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 1,
+     "max": 3,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "bone_wolf",
+   "sprite": "bone_wolf",
+   "en_name": "Bad-Tempered Bone Wolf",
+   "ja_name": "機嫌の悪い骨オオカミ",
+   "en_desc": "It has no meat, so it wants yours.",
+   "ja_desc": "肉がないから、あなたの肉がほしい。",
+   "hp": 35,
+   "damage": 10,
+   "speed": 6.0,
+   "first_day": 2,
+   "is_boss": false,
+   "drops": [
+    {
+     "id": "bone",
+     "min": 1,
+     "max": 3,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 2,
+     "max": 5,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "rotten_puppet",
+   "sprite": "rotten_puppet",
+   "en_name": "Creaky Rotten Puppet",
+   "ja_name": "きしむ腐った人形",
+   "en_desc": "Nobody is pulling its strings. That is the scary part.",
+   "ja_desc": "誰も糸を引いていない。そこが怖い。",
+   "hp": 60,
+   "damage": 14,
+   "speed": 2.0,
+   "first_day": 3,
+   "is_boss": false,
+   "drops": [
+    {
+     "id": "wood",
+     "min": 2,
+     "max": 5,
+     "chance": 1.0
+    },
+    {
+     "id": "cloth",
+     "min": 0,
+     "max": 1,
+     "chance": 0.5
+    },
+    {
+     "id": "coin",
+     "min": 3,
+     "max": 6,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "eyeball_bat",
+   "sprite": "eyeball_bat",
+   "en_name": "Nosy Eyeball Bat",
+   "ja_name": "詮索好きな目玉コウモリ",
+   "en_desc": "It wants to see everything you do.",
+   "ja_desc": "あなたのすることを全部見たがる。",
+   "hp": 25,
+   "damage": 8,
+   "speed": 5.0,
+   "first_day": 2,
+   "is_boss": false,
+   "drops": [
+    {
+     "id": "feather",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 1,
+     "max": 4,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "pebble_goblin",
+   "sprite": "pebble_goblin",
+   "en_name": "Pebble-Throwing Goblin",
+   "ja_name": "小石を投げる小鬼",
+   "en_desc": "Small, rude, and very good at throwing.",
+   "ja_desc": "小さくて、失礼で、投げるのがとてもうまい。",
+   "hp": 40,
+   "damage": 9,
+   "speed": 4.0,
+   "first_day": 4,
+   "is_boss": false,
+   "drops": [
+    {
+     "id": "stone",
+     "min": 2,
+     "max": 6,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 3,
+     "max": 8,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "skeleton_archer",
+   "sprite": "skeleton_archer",
+   "en_name": "Skeleton Who Never Misses",
+   "ja_name": "決して外さない骸骨",
+   "en_desc": "It never misses. It says so itself.",
+   "ja_desc": "決して外さない。本人がそう言っている。",
+   "hp": 55,
+   "damage": 12,
+   "speed": 2.5,
+   "first_day": 6,
+   "is_boss": false,
+   "drops": [
+    {
+     "id": "bone",
+     "min": 2,
+     "max": 4,
+     "chance": 1.0
+    },
+    {
+     "id": "arrow_stone",
+     "min": 3,
+     "max": 8,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 5,
+     "max": 10,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "boss_mountain",
+   "sprite": "boss_mountain",
+   "en_name": "The Mountain That Woke Up Angry",
+   "ja_name": "怒って目覚めた山",
+   "en_desc": "It slept for a thousand years. You woke it up.",
+   "ja_desc": "千年眠っていた。あなたが起こした。",
+   "hp": 1500,
+   "damage": 30,
+   "speed": 1.5,
+   "first_day": 5,
+   "is_boss": true,
+   "drops": [
+    {
+     "id": "ore_obsidian",
+     "min": 10,
+     "max": 20,
+     "chance": 1.0
+    },
+    {
+     "id": "gem_ruby",
+     "min": 2,
+     "max": 4,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 80,
+     "max": 120,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "boss_tree",
+   "sprite": "boss_tree",
+   "en_name": "The Tree That Remembers Everything",
+   "ja_name": "すべてを覚えている樹",
+   "en_desc": "It remembers every tree you cut. Every single one.",
+   "ja_desc": "あなたが切った木を全部覚えている。一本残らず。",
+   "hp": 2500,
+   "damage": 35,
+   "speed": 0.0,
+   "first_day": 10,
+   "is_boss": true,
+   "drops": [
+    {
+     "id": "wood",
+     "min": 50,
+     "max": 80,
+     "chance": 1.0
+    },
+    {
+     "id": "gem_sapphire",
+     "min": 3,
+     "max": 5,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 150,
+     "max": 200,
+     "chance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "boss_crow",
+   "sprite": "boss_crow",
+   "en_name": "The Crow That Ate the Moon",
+   "ja_name": "月を食べたカラス",
+   "en_desc": "It ate the moon. Now it is still hungry.",
+   "ja_desc": "月を食べた。それでもまだお腹がすいている。",
+   "hp": 4000,
+   "damage": 40,
+   "speed": 7.0,
+   "first_day": 15,
+   "is_boss": true,
+   "drops": [
+    {
+     "id": "feather",
+     "min": 20,
+     "max": 40,
+     "chance": 1.0
+    },
+    {
+     "id": "bar_gold",
+     "min": 5,
+     "max": 10,
+     "chance": 1.0
+    },
+    {
+     "id": "coin",
+     "min": 300,
+     "max": 400,
+     "chance": 1.0
+    }
+   ]
+  }
+ ]
+}

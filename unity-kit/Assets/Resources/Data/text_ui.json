@@ -1,0 +1,224 @@
+{
+ "entries": [
+  {
+   "id": "ui_new_game",
+   "en": "New Game",
+   "ja": "ニューゲーム"
+  },
+  {
+   "id": "ui_continue",
+   "en": "Continue",
+   "ja": "つづきから"
+  },
+  {
+   "id": "ui_settings",
+   "en": "Settings",
+   "ja": "設定"
+  },
+  {
+   "id": "ui_quit",
+   "en": "Quit",
+   "ja": "やめる"
+  },
+  {
+   "id": "ui_resume",
+   "en": "Resume",
+   "ja": "再開"
+  },
+  {
+   "id": "ui_main_menu",
+   "en": "Main Menu",
+   "ja": "タイトルへ"
+  },
+  {
+   "id": "ui_difficulty",
+   "en": "Difficulty",
+   "ja": "難易度"
+  },
+  {
+   "id": "ui_easy",
+   "en": "Easy",
+   "ja": "かんたん"
+  },
+  {
+   "id": "ui_normal",
+   "en": "Normal",
+   "ja": "ふつう"
+  },
+  {
+   "id": "ui_hard",
+   "en": "Hard",
+   "ja": "むずかしい"
+  },
+  {
+   "id": "ui_nightmare",
+   "en": "Nightmare",
+   "ja": "悪夢"
+  },
+  {
+   "id": "ui_inventory",
+   "en": "Inventory",
+   "ja": "持ち物"
+  },
+  {
+   "id": "ui_crafting",
+   "en": "Crafting",
+   "ja": "クラフト"
+  },
+  {
+   "id": "ui_craft",
+   "en": "Craft",
+   "ja": "作る"
+  },
+  {
+   "id": "ui_equipment",
+   "en": "Equipment",
+   "ja": "装備"
+  },
+  {
+   "id": "ui_storage",
+   "en": "Storage",
+   "ja": "収納"
+  },
+  {
+   "id": "ui_trash",
+   "en": "Trash",
+   "ja": "ゴミ箱"
+  },
+  {
+   "id": "ui_need",
+   "en": "You need:",
+   "ja": "必要な物："
+  },
+  {
+   "id": "ui_near_station",
+   "en": "You need to be near a {0}.",
+   "ja": "{0}の近くにいる必要がある。"
+  },
+  {
+   "id": "ui_not_enough",
+   "en": "Not enough materials.",
+   "ja": "材料が足りない。"
+  },
+  {
+   "id": "ui_not_enough_coins",
+   "en": "Not enough coins.",
+   "ja": "コインが足りない。"
+  },
+  {
+   "id": "ui_open_chest",
+   "en": "Open for {0} coins",
+   "ja": "{0}コインで開ける"
+  },
+  {
+   "id": "ui_picked_up",
+   "en": "Picked up {0}",
+   "ja": "{0}を拾った"
+  },
+  {
+   "id": "ui_new_powerup",
+   "en": "New power-up!",
+   "ja": "新しいパワーアップ！"
+  },
+  {
+   "id": "ui_rarity_common",
+   "en": "Common",
+   "ja": "ふつう"
+  },
+  {
+   "id": "ui_rarity_uncommon",
+   "en": "Uncommon",
+   "ja": "めずらしい"
+  },
+  {
+   "id": "ui_rarity_legendary",
+   "en": "Legendary",
+   "ja": "伝説"
+  },
+  {
+   "id": "ui_rarity_cursed",
+   "en": "Cursed",
+   "ja": "呪い"
+  },
+  {
+   "id": "ui_day",
+   "en": "Day {0}",
+   "ja": "{0}日目"
+  },
+  {
+   "id": "ui_night_coming",
+   "en": "Night is coming...",
+   "ja": "夜が近づいている…"
+  },
+  {
+   "id": "ui_night_falls",
+   "en": "Night falls.",
+   "ja": "夜が来た。"
+  },
+  {
+   "id": "ui_boss_night",
+   "en": "A boss is coming tonight!",
+   "ja": "今夜はボスが来る！"
+  },
+  {
+   "id": "ui_you_died",
+   "en": "You Died",
+   "ja": "あなたは死んだ"
+  },
+  {
+   "id": "ui_survived_days",
+   "en": "You survived {0} days.",
+   "ja": "{0}日間生き延びた。"
+  },
+  {
+   "id": "ui_try_again",
+   "en": "Try Again",
+   "ja": "もう一度"
+  },
+  {
+   "id": "ui_hp",
+   "en": "Health",
+   "ja": "体力"
+  },
+  {
+   "id": "ui_hunger",
+   "en": "Hunger",
+   "ja": "空腹"
+  },
+  {
+   "id": "ui_stamina",
+   "en": "Stamina",
+   "ja": "スタミナ"
+  },
+  {
+   "id": "ui_defense",
+   "en": "Defense",
+   "ja": "防御"
+  },
+  {
+   "id": "ui_coins",
+   "en": "Coins",
+   "ja": "コイン"
+  },
+  {
+   "id": "ui_translate_hint",
+   "en": "Press T for Japanese",
+   "ja": "Tキーで日本語を表示"
+  },
+  {
+   "id": "ui_saved",
+   "en": "Game saved.",
+   "ja": "セーブした。"
+  },
+  {
+   "id": "ui_press_to_talk",
+   "en": "Press E to talk",
+   "ja": "Eキーで話す"
+  },
+  {
+   "id": "ui_press_to_open",
+   "en": "Press E to open",
+   "ja": "Eキーで開ける"
+  }
+ ]
+}

@@ -434,8 +434,12 @@ def process(path: Path, cli: dict, config: dict) -> dict:
         if bg_desc != "alpha" and not is_chroma(detect_background(rgb)):
             mask = np.ones((img.height, img.width), bool)
             bg_desc += " (opaque)"
-        sp = Sprite(0, 0, img.width, img.height, mask, int(mask.sum()), row=0, col=0)
-        sprites, dropped = [sp], 0
+        # bands: N を指定すると縦に N 等分（例: 空を3段重ねた画像 → r00/r01/r02）
+        n = max(1, int(opts.get("bands", 1)))
+        sprites, dropped = [], 0
+        for i in range(n):
+            y0, y1 = img.height * i // n, img.height * (i + 1) // n
+            sprites.append(Sprite(0, y0, img.width, y1, mask[y0:y1], int(mask[y0:y1].sum()), row=i, col=0))
     else:
         sprites, dropped = find_sprites(mask, opts)
         assign_rows(sprites)
@@ -491,9 +495,10 @@ def main(argv=None):
     p.add_argument("--scale", help="1ドットのピクセル数 (既定 auto, 1で縮小なし)")
     p.add_argument("--colors", type=int, help="減色後の色数 (既定 48, 0で減色なし)")
     p.add_argument("--whole", action="store_true", default=None, help="切り分けず1枚として扱う（背景など）")
+    p.add_argument("--bands", type=int, help="--whole のとき縦に N 等分する（空を3段重ねた画像など）")
     a = p.parse_args(argv)
 
-    cli = {k: getattr(a, k) for k in ("bg", "tol", "gap", "min_area", "scale", "colors", "whole")}
+    cli = {k: getattr(a, k) for k in ("bg", "tol", "gap", "min_area", "scale", "colors", "whole", "bands")}
     config = load_config()
     targets = list(a.images)
     if a.all or not targets:

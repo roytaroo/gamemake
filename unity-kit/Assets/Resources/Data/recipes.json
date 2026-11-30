@@ -1,0 +1,886 @@
+{
+ "recipes": [
+  {
+   "output": "workbench",
+   "count": 1,
+   "station": "none",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "torch",
+   "count": 4,
+   "station": "none",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 1
+    },
+    {
+     "id": "goo",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "campfire",
+   "count": 1,
+   "station": "none",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 8
+    },
+    {
+     "id": "stone",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "output": "rope",
+   "count": 1,
+   "station": "none",
+   "ingredients": [
+    {
+     "id": "fiber",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "output": "pickaxe_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "output": "axe_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "output": "sword_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "output": "hammer_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "output": "bow_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 10
+    },
+    {
+     "id": "rope",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "shield_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "output": "pickaxe_stone",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 4
+    },
+    {
+     "id": "stone",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "axe_stone",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 4
+    },
+    {
+     "id": "stone",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "sword_stone",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "stone",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "hammer_stone",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 4
+    },
+    {
+     "id": "stone",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "output": "arrow_stone",
+   "count": 10,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 1
+    },
+    {
+     "id": "stone",
+     "count": 1
+    },
+    {
+     "id": "feather",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "spear",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 6
+    },
+    {
+     "id": "stone",
+     "count": 4
+    },
+    {
+     "id": "rope",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "boomerang",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "furnace",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "stone",
+     "count": 20
+    },
+    {
+     "id": "coal",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "output": "door_wood",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "output": "fence",
+   "count": 2,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "output": "storage_box",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 10
+    },
+    {
+     "id": "bar_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "bed",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 15
+    },
+    {
+     "id": "cloth",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "output": "block_planks",
+   "count": 4,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "block_logwall",
+   "count": 2,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "block_bricks",
+   "count": 4,
+   "station": "furnace",
+   "ingredients": [
+    {
+     "id": "stone",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "block_glass",
+   "count": 2,
+   "station": "furnace",
+   "ingredients": [
+    {
+     "id": "block_sand",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "bar_copper",
+   "count": 1,
+   "station": "furnace",
+   "ingredients": [
+    {
+     "id": "ore_copper",
+     "count": 3
+    },
+    {
+     "id": "coal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "bar_iron",
+   "count": 1,
+   "station": "furnace",
+   "ingredients": [
+    {
+     "id": "ore_iron",
+     "count": 3
+    },
+    {
+     "id": "coal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "bar_gold",
+   "count": 1,
+   "station": "furnace",
+   "ingredients": [
+    {
+     "id": "ore_gold",
+     "count": 4
+    },
+    {
+     "id": "coal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "bar_obsidian",
+   "count": 1,
+   "station": "furnace",
+   "ingredients": [
+    {
+     "id": "ore_obsidian",
+     "count": 4
+    },
+    {
+     "id": "coal",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "meat_cooked",
+   "count": 1,
+   "station": "campfire",
+   "ingredients": [
+    {
+     "id": "meat_raw",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "soup",
+   "count": 1,
+   "station": "campfire",
+   "ingredients": [
+    {
+     "id": "meat_raw",
+     "count": 1
+    },
+    {
+     "id": "mushroom_brown",
+     "count": 2
+    },
+    {
+     "id": "berry",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "anvil",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "output": "cloth",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "fiber",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "output": "bomb",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 1
+    },
+    {
+     "id": "coal",
+     "count": 2
+    },
+    {
+     "id": "goo",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "lantern",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 1
+    },
+    {
+     "id": "torch",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "door_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "output": "spike_trap",
+   "count": 2,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 2
+    },
+    {
+     "id": "bone",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "turret",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 8
+    },
+    {
+     "id": "bow_wood",
+     "count": 1
+    },
+    {
+     "id": "rope",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "altar",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "block_bricks",
+     "count": 20
+    },
+    {
+     "id": "bone",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "potion_small",
+   "count": 2,
+   "station": "campfire",
+   "ingredients": [
+    {
+     "id": "berry",
+     "count": 3
+    },
+    {
+     "id": "mushroom_brown",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "potion_stamina",
+   "count": 1,
+   "station": "campfire",
+   "ingredients": [
+    {
+     "id": "berry",
+     "count": 5
+    },
+    {
+     "id": "goo",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "pickaxe_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_iron",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "axe_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_iron",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "output": "sword_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_iron",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "output": "hammer_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_iron",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "pickaxe_gold",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_gold",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "axe_gold",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_gold",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "output": "sword_gold",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_gold",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "output": "hammer_gold",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_gold",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "pickaxe_obsidian",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_obsidian",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "axe_obsidian",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_obsidian",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "output": "sword_obsidian",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_obsidian",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "output": "hammer_obsidian",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 3
+    },
+    {
+     "id": "bar_obsidian",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "output": "bow_bone",
+   "count": 1,
+   "station": "workbench",
+   "ingredients": [
+    {
+     "id": "bone",
+     "count": 8
+    },
+    {
+     "id": "rope",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "bow_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 8
+    },
+    {
+     "id": "rope",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "bow_gold",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_gold",
+     "count": 8
+    },
+    {
+     "id": "rope",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "arrow_iron",
+   "count": 20,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "wood",
+     "count": 2
+    },
+    {
+     "id": "bar_iron",
+     "count": 1
+    },
+    {
+     "id": "feather",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "arrow_fire",
+   "count": 10,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "arrow_stone",
+     "count": 10
+    },
+    {
+     "id": "coal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "arrow_poison",
+   "count": 10,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "arrow_stone",
+     "count": 10
+    },
+    {
+     "id": "mushroom_red",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "output": "shield_iron",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "bar_iron",
+     "count": 10
+    },
+    {
+     "id": "leather",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "output": "potion_big",
+   "count": 1,
+   "station": "anvil",
+   "ingredients": [
+    {
+     "id": "potion_small",
+     "count": 3
+    },
+    {
+     "id": "gem_ruby",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

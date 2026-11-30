@@ -1,91 +1,60 @@
-# gamemake
+# gamemake — Rattle & Ruin（仮）
 
-ChatGPTで生成したドット絵素材から、Claude Code が Unity MCP 経由で
-テラリア／コアキーパーのような2Dサンドボックスゲームを自動で作るためのキット。
+**テラリアの「掘る・作る・建てる」× Muck の「毎晩強くなる襲撃・死んだら最初から」× 英語学習**の2Dサバイバル。
+アイテムも会話も英語、**T キー1つで日本語訳**。アイテム名は *Grumpy Stone Axe*（不機嫌な石の斧）みたいな癖のある名前。
 
-```
-[だいき] ChatGPTで素材シートを生成 → art/raw/ に保存
-   ↓
-[Claude Code] /build-game
-   切り出し（背景除去・分割・ドット解像度へ縮小）→ 命名・アニメ定義 → Unityへ書き出し
-   → 地形 → プレイヤー → アイテム・戦闘 → 敵 → UI → 設置物・エフェクト → 仕上げ
-```
+素材は ChatGPT で一気に生成 → Claude Code が Unity MCP 経由で切り出しから実装まで自動で進めます。
 
-だいきがやるのは **①準備 ②画像生成 ③コマンド1つ** だけです。
+## 用意済みのもの
 
----
+| もの | 場所 |
+|---|---|
+| ゲーム仕様 | `docs/GAME_DESIGN.md` |
+| ChatGPT に1回送るだけの素材生成プロンプト（12枚） | `prompts/chatgpt/ALL_IN_ONE.md` |
+| ゲームデータ（英語＋日本語）: アイテム94・レシピ62・パワーアップ26・宝箱3・敵9・会話28・UI文言44 | `unity-kit/Assets/Resources/Data/*.json` |
+| 翻訳切り替えシステム（T キー / ボタン、英語の下に日本語を表示） | `unity-kit/Assets/Scripts/Core/` |
+| 日本語対応のドット絵フォント DotGothic16（OFL） | `unity-kit/Assets/Fonts/` |
+| 素材の自動切り出し・命名ツール | `tools/` |
+| ドット絵の自動インポート設定・アニメ自動生成（Unity メニュー「GameKit」） | `unity-kit/Assets/Editor/GameKit/` |
+| Claude Code へのルールと自動実行コマンド | `CLAUDE.md`, `/build-game`, `/add-art` |
 
-## ① 準備（最初の1回だけ）
+## はじめ方（Unity と Unity MCP はもう使える前提）
 
-### 1. インストールするもの
-| ソフト | 入手先 | メモ |
-|---|---|---|
-| Git for Windows | https://git-scm.com/download/win | Claude Code が使う |
-| Python 3.10 以上 | https://www.python.org/downloads/ | **「Add python.exe to PATH」にチェック** |
-| Unity Hub + Unity 6 | https://unity.com/download | Hub から Unity 6 の最新版を入れる |
-| Claude Code | PowerShell で `irm https://claude.ai/install.ps1 \| iex` | デスクトップアプリの Claude Code でも可 |
-
-### 2. このリポジトリを PC に置く
+### 1. このリポジトリを PC に置く
 ```powershell
 cd ~\Documents
-git clone https://github.com/roytaroo/gamemake
-cd gamemake
+git clone -b claude/2d-terraria-game-dev-e7kp4s https://github.com/roytaroo/gamemake
 ```
+Python 3.10 以上が必要です（無ければ https://www.python.org/downloads/ 、「Add python.exe to PATH」にチェック）。
 
-### 3. Unity プロジェクトを作る
-Unity Hub → 「新しいプロジェクト」
+### 2. Unity Hub でこのゲーム用のプロジェクトを作る
 - テンプレート: **Universal 2D**
 - プロジェクト名: **Game**
-- 場所: さっきの **gamemake フォルダ**（`...\gamemake\Game` ができる）
+- 場所: **gamemake フォルダ**（`gamemake\Game` ができる）
 
-### 4. setup.bat をダブルクリック
-必要なものが揃っているかチェックし、Unity 用のツール（GameKit）を `Game\Assets` に入れます。
-「準備完了！」と出ればOK。
+作ったら、**Unity MCP のパッケージをこの新しいプロジェクトにも入れる**（MCP はプロジェクトごと）。
+いつもと同じ手順で入れるか、Claude Code に「Game プロジェクトに Unity MCP を入れて」と頼めばOK。
 
-## ② 素材を生成する（ChatGPT）
+### 3. setup.bat をダブルクリック
+Python の部品を入れ、キット一式を `Game\Assets` にコピーします。「準備完了！」と出ればOK。
 
-`prompts/chatgpt/README.md` の手順どおりに、`00_common.md` → `01_player.md` → … の順で送って画像を作り、
-`art/raw/<カテゴリ>/` に保存します（全部で13枚くらい）。
+### 4. 素材を生成
+`prompts/chatgpt/README.md` を見て、ChatGPT に `ALL_IN_ONE.md` を1回送り、12枚を `art/raw/` に保存。
 
-> 💡 Unity AI の無料トライアルは14日間なので、**素材を全部作ってから**③に進むのがおすすめ。
-
-## ③ Unity と Claude Code をつないで、作らせる
-
-1. Unity で `Game` プロジェクトを開き、Unity Cloud に接続して **Unity AI のトライアルを開始**
-2. Claude Code に **Unity 公式プラグイン** を入れる（手順は公式を参照）
-   - https://unity.com/blog/unity-plugin-for-claude-code
-   - https://docs.unity3d.com/Packages/com.unity.ai.assistant@latest （「Unity MCP」のページ）
-3. gamemake フォルダで Claude Code を起動
-   ```powershell
-   cd ~\Documents\gamemake
-   claude
-   ```
-4. エフォートを「高」にして、次を入力
+### 5. 作らせる
+1. Unity では **Game プロジェクトだけ**を開く（別のプロジェクトを開いたままだと、MCP の繋がり先がズレる）
+2. gamemake フォルダで Claude Code を起動し、エフォートを「高」にして
    ```
    /build-game
    ```
-   あとは待つだけ。途中で止まったら、もう一度 `/build-game` で続きから再開します（進捗は PROGRESS.md）。
+   途中で止まっても、もう一度 `/build-game` で続きから再開します（進捗は `PROGRESS.md`）。
 
-### 確認ダイアログを減らすには
-自動で進めたいので、Claude Code の許可モードを **auto mode** にするか、
-最初に出る Unity MCP やツール実行の確認で「今後は確認しない」を選んでください。
+確認ダイアログを減らしたいときは、Claude Code の許可モードを **auto mode** にしてください。
 
-## 素材を足したい・差し替えたいとき
+## 素材を足す・差し替える
+足りない素材は Claude が `MISSING_ASSETS.md` と `prompts/chatgpt/requests/` に書きます。
+画像を `art/raw/<カテゴリ>/` に入れて `/add-art`。
 
-`MISSING_ASSETS.md` に足りない素材、`prompts/chatgpt/requests/` に追加用プロンプトを Claude が書いてくれます。
-画像を作って `art/raw/` に入れたら:
-```
-/add-art
-```
-
-## 中身
-
-| パス | 内容 |
-|---|---|
-| `tools/slice_sprites.py` | スプライトシートの自動切り出し（背景除去・分割・行列番号・ドットサイズ推定・縮小・減色・確認画像） |
-| `tools/apply_labels.py` | 切り出した素材の命名・アニメのフレーム揃え・部品の合成 → Unity へ書き出し |
-| `unity-kit/Assets/Editor/GameKit/` | ドット絵用インポート設定の自動化、AnimationClip 自動生成（Unity メニュー「GameKit」） |
-| `CLAUDE.md` | Claude Code へのルール（仮素材禁止、PPU、検証手順など） |
-| `.claude/commands/` | `/build-game`, `/add-art` |
-| `docs/GAME_DESIGN.md` | ゲーム仕様（ここを書き換えればゲーム内容を変えられる） |
-| `prompts/chatgpt/` | 素材生成プロンプト |
+## アイテムや会話を変えたい
+`Game/Assets/Resources/Data/*.json` を直接編集するか、Claude に「〜なアイテムを追加して」と頼んでください。
+英語（`en_*`）と日本語（`ja_*`）を必ずセットで書きます。
