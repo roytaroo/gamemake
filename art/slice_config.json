@@ -1,6 +1,17 @@
 {
   "_説明": "シートごとの切り出し設定。キーは art/raw からの相対パス（* 使用可）。例: \"enemies/02_enemies.png\": {\"tol\": 40, \"gap\": 0, \"scale\": 4}",
-  "_項目": "bg=背景色(#RRGGBB/auto) tol=背景とみなす色差 gap=くっつける距離 attach=破片を吸着する距離比 min_area=捨てる破片の大きさ scale=1ドットのpx数 colors=減色数 whole=切り分けない bands=wholeのとき縦にN等分",
-  "backgrounds/11_sky.png": {"whole": true, "bands": 3},
-  "backgrounds/12_cave.png": {"whole": true}
+  "_項目": "bg=背景色(#RRGGBB/auto) tol=背景とみなす色差 gap=くっつける距離 attach=破片を吸着する距離比 min_area=捨てる破片の大きさ scale=1ドットのpx数 colors=減色数 whole=切り分けない bands=wholeのとき縦にN等分 target_height=素材の高さ(中央値)をこのpxに縮小（ドット格子が無いAI絵はこれを使う）",
+  "backgrounds/11_sky.png": {
+    "whole": true,
+    "bands": 3
+  },
+  "backgrounds/12_cave.png": {
+    "whole": true
+  },
+  "player/*": {
+    "target_height": 41
+  },
+  "items/*": {
+    "target_height": 24
+  }
 }

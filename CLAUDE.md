@@ -73,6 +73,8 @@ python tools/apply_labels.py                        # Game/Assets/Art へ書き�
    - 2つの素材がくっついている → `art/slice_config.json` でそのシートの `tol` を下げる / `gap` を0にして再切り出し
    - 背景の残り・にじみ → `tol` を上げる / `bg` を明示
    - 縮小倍率（scale）がおかしい（素材がつぶれる・大きすぎる）→ `scale` を明示
+   - 「ドット格子が検出できません」と出た（ChatGPTの絵は格子が無いことが多い）→ `target_height` で
+     目標の高さを指定（例: player 41〜46、敵は体格に合わせて、アイテム 24、タイル 16、UIアイコン 11〜16）
 3. 行ごとに「何の素材か」「アニメなら何フレーム目までが何の動きか」を判断し、
    `art/labels/<category>/<sheet>.json` を書く（書式は `tools/apply_labels.py` の先頭コメント）。
    - 名前は英小文字スネークケース: `player_run`, `slime_green_hop`, `ore_copper`, `heart_half`

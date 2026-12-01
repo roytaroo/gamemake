@@ -308,25 +308,32 @@ def estimate_scale(rgb: np.ndarray, mask: np.ndarray) -> float:
     return float(round(ok.max(), 2))
 
 
-def downscale(rgb_crop: np.ndarray, mask_crop: np.ndarray, scale: float, palette: Image.Image | None) -> Image.Image:
+def downscale(rgb_crop: np.ndarray, mask_crop: np.ndarray, scale: float, palette: Image.Image | None,
+              smooth: bool = False) -> Image.Image:
+    """smooth=False: ドット格子がある絵（各ドットの中心を採る）/ True: 格子が無い絵（面積平均→減色）"""
     h, w = mask_crop.shape
-    rgba = np.dstack([rgb_crop.astype(np.uint8), (mask_crop * 255).astype(np.uint8)])
-    im = Image.fromarray(rgba, "RGBA")
+    m = mask_crop.astype(np.float32)
+    # 透明部分のRGBはゴミ（グラデーション等）なので、縮小前に前景色だけで埋めておく
+    rgb = rgb_crop.astype(np.float32) * m[..., None]
     if scale <= 1.01:
-        out = im
+        out = Image.fromarray(np.dstack([rgb_crop.astype(np.uint8), (mask_crop * 255).astype(np.uint8)]), "RGBA")
     else:
         tw, th = max(1, round(w / scale)), max(1, round(h / scale))
-        # 色: 各ドットの中心付近を採る（NEAREST）、アルファ: 面積比で判定
-        color = im.convert("RGB").resize((tw, th), Image.Resampling.NEAREST)
-        a = Image.fromarray((mask_crop * 255).astype(np.uint8)).resize((tw, th), Image.Resampling.BOX)
+        a = Image.fromarray((m * 255).astype(np.uint8)).resize((tw, th), Image.Resampling.BOX)
+        if smooth:
+            chans = [Image.fromarray(rgb[..., c]).resize((tw, th), Image.Resampling.BOX) for c in range(3)]
+            af = np.asarray(a).astype(np.float32) / 255.0
+            col = np.dstack([np.asarray(ch) for ch in chans]) / np.maximum(af[..., None], 1e-3)
+            color = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8), "RGB")
+        else:
+            color = Image.fromarray(rgb_crop.astype(np.uint8)).resize((tw, th), Image.Resampling.NEAREST)
         a = a.point(lambda v: 255 if v >= 110 else 0)
         out = color.convert("RGBA")
         out.putalpha(a)
     if palette is not None:
-        rgb = out.convert("RGB").quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB")
-        rgb.putalpha(out.getchannel("A"))
-        out = rgb
-    # 完全透明ピクセルの色をクリア（にじみ対策）
+        q = out.convert("RGB").quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB")
+        q.putalpha(out.getchannel("A"))
+        out = q
     arr = np.asarray(out).copy()
     arr[arr[..., 3] == 0] = 0
     return Image.fromarray(arr, "RGBA")
@@ -444,10 +451,23 @@ def process(path: Path, cli: dict, config: dict) -> dict:
         sprites, dropped = find_sprites(mask, opts)
         assign_rows(sprites)
 
+    # target_height: 「この行の素材の高さを N px にする」で倍率を決める（ドット格子が無いAI絵向け）
+    smooth = False
+    th_opt = opts.get("target_height")
+    if th_opt and sprites:
+        hs = [s.y1 - s.y0 for s in sprites]
+        scale = max(1.0, float(np.median(hs)) / float(th_opt))
+        smooth = True
+        manifest["scale"] = round(scale, 2)
+        manifest["scale_from"] = f"target_height={th_opt}"
+    elif scale_opt == "auto" and scale == 1.0 and not opts.get("whole"):
+        print(f"   ! [{rel}] ドット格子が検出できません（AIがドット絵風に描いただけの画像）。"
+              f"slice_config.json で target_height（目標の高さpx）を指定してください")
+
     images: dict[str, Image.Image] = {}
     for sp in sprites:
         crop_rgb = rgb[sp.y0:sp.y1, sp.x0:sp.x1]
-        im = downscale(crop_rgb, sp.mask, scale, palette)
+        im = downscale(crop_rgb, sp.mask, scale, palette, smooth)
         bbox = im.getbbox()
         if bbox and not opts.get("whole"):
             im = im.crop(bbox)
@@ -495,10 +515,12 @@ def main(argv=None):
     p.add_argument("--scale", help="1ドットのピクセル数 (既定 auto, 1で縮小なし)")
     p.add_argument("--colors", type=int, help="減色後の色数 (既定 48, 0で減色なし)")
     p.add_argument("--whole", action="store_true", default=None, help="切り分けず1枚として扱う（背景など）")
+    p.add_argument("--target-height", dest="target_height", type=float,
+                   help="素材の高さ(中央値)がこのpxになるよう縮小（ドット格子が無い画像向け）")
     p.add_argument("--bands", type=int, help="--whole のとき縦に N 等分する（空を3段重ねた画像など）")
     a = p.parse_args(argv)
 
-    cli = {k: getattr(a, k) for k in ("bg", "tol", "gap", "min_area", "scale", "colors", "whole", "bands")}
+    cli = {k: getattr(a, k) for k in ("bg", "tol", "gap", "min_area", "scale", "colors", "whole", "bands", "target_height")}
     config = load_config()
     targets = list(a.images)
     if a.all or not targets:
