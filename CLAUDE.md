@@ -109,3 +109,24 @@ python tools/apply_labels.py                        # Game/Assets/Art へ書き�
 
 - 各フェーズ完了時に `git add -A && git commit -m "Phase N: ..."`。
 - `Game/Library`, `Game/Temp`, `Game/Logs`, `Game/UserSettings`, `art/sliced` はコミットしない（.gitignore 済み）。
+
+## 作業スタイル（だいきの指定）
+
+- クオリティは下げずに容量を節約する。無駄に重い作業をしない。
+- 頼まれない限り、大きいファイルを丸ごと読まない・出力しない。必要な所だけ読む（grep / offset 指定）。
+- 画像やスクショは反復して読み込まない（確認は1回、必要な画像だけ）。
+- 大きい作業の前は、先に一言聞いてから動く。
+- 会話が長くなったら（長い作業の区切り、大きいファイルや画像を多く読んだ後）、返事の最後に
+  「/compact をおすすめ」か「新しいセッションに切り替えをおすすめ」と一言添える。
+- 作業がひと区切りついたら、下の「現在の状況」を更新する（compact・セッション切り替え後の引き継ぎ用）。
+
+## 現在の状況（引き継ぎメモ）
+
+- 作業ブランチ: `claude/2d-terraria-game-dev-e7kp4s`（main は空。main への反映はだいきの許可待ち）
+- Unity と Unity MCP はだいきのPCで導入済み（別プロジェクトで使用中）。この `Game` プロジェクトはまだ未作成。
+- `art/raw/` にある素材: `player/01_player.png`（透過PNG、8行87コマ）、`items/05_materials.png`（透過PNG、7行×10）。
+  どちらもドット格子なし → `art/slice_config.json` で target_height（player 41 / items 24）設定済み、切り出し確認済み。
+- 未決定: `05_materials.png` の絵（すし・ケーキ・魚介など）と `items.json` の中身（鉱石・インゴット等）が食い違う。
+  ①絵に合わせてデータ追加 ②データに合わせて絵を追加生成 ③両方 — だいきの回答待ち。
+- だいきはマゼンタ背景の画像も何枚か持っている（切り出しツールで自動透過できる。受け取ったら試す）。
+- 未検証: unity-kit の C#（GameKit, Core）はコンパイル未確認。Phase 0 で確認・修正する。
