@@ -1,277 +1,490 @@
 {
- "enemies": [
-  {
-   "id": "shadow_slime",
-   "sprite": "shadow_slime",
-   "en_name": "Hungry Shadow Slime",
-   "ja_name": "腹ぺこの影スライム",
-   "en_desc": "It eats everything. It is still hungry.",
-   "ja_desc": "何でも食べる。それでもまだ腹ぺこ。",
-   "hp": 20,
-   "damage": 6,
-   "speed": 2.5,
-   "first_day": 1,
-   "is_boss": false,
-   "drops": [
+  "enemies": [
     {
-     "id": "goo",
-     "min": 1,
-     "max": 3,
-     "chance": 1.0
+      "id": "shadow_slime",
+      "sprite": "shadow_slime",
+      "en_name": "Hungry Shadow Slime",
+      "ja_name": "腹ぺこの影スライム",
+      "en_desc": "It eats everything. It is still hungry.",
+      "ja_desc": "何でも食べる。それでもまだ腹ぺこ。",
+      "hp": 20,
+      "damage": 6,
+      "speed": 2.5,
+      "first_day": 1,
+      "is_boss": false,
+      "drops": [
+        {
+          "id": "goo",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        }
+      ],
+      "ai": "hop"
     },
     {
-     "id": "coin",
-     "min": 1,
-     "max": 3,
-     "chance": 1.0
+      "id": "bone_wolf",
+      "sprite": "bone_wolf",
+      "en_name": "Bad-Tempered Bone Wolf",
+      "ja_name": "機嫌の悪い骨オオカミ",
+      "en_desc": "It has no meat, so it wants yours.",
+      "ja_desc": "肉がないから、あなたの肉がほしい。",
+      "hp": 35,
+      "damage": 10,
+      "speed": 6.0,
+      "first_day": 2,
+      "is_boss": false,
+      "drops": [
+        {
+          "id": "bone",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 2,
+          "max": 5,
+          "chance": 1.0
+        }
+      ],
+      "ai": "charge"
+    },
+    {
+      "id": "eyeball_bat",
+      "sprite": "eyeball_bat",
+      "en_name": "Nosy Red-Eyed Bat",
+      "ja_name": "詮索好きな赤目のコウモリ",
+      "en_desc": "It wants to know your secrets. All of them.",
+      "ja_desc": "あなたの秘密を知りたがっている。全部。",
+      "hp": 25,
+      "damage": 8,
+      "speed": 5.0,
+      "first_day": 2,
+      "is_boss": false,
+      "drops": [
+        {
+          "id": "feather",
+          "min": 1,
+          "max": 2,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 1,
+          "max": 4,
+          "chance": 1.0
+        }
+      ],
+      "ai": "fly"
+    },
+    {
+      "id": "lost_ghost",
+      "sprite": "lost_ghost",
+      "en_name": "Ghost Who Forgot the Way Home",
+      "ja_name": "帰り道を忘れた幽霊",
+      "en_desc": "It is not scary. It is just lost. And angry.",
+      "ja_desc": "怖くはない。迷っているだけ。そして怒っている。",
+      "hp": 30,
+      "damage": 9,
+      "speed": 3.0,
+      "first_day": 3,
+      "is_boss": false,
+      "ai": "float",
+      "drops": [
+        {
+          "id": "cloth",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        },
+        {
+          "id": "coin",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "spore_jelly",
+      "sprite": "spore_jelly",
+      "en_name": "Floating Mushroom That Sneezes",
+      "ja_name": "くしゃみをする浮きキノコ",
+      "en_desc": "Do not stand under it. Bless you.",
+      "ja_desc": "下に立たないで。お大事に。",
+      "hp": 35,
+      "damage": 7,
+      "speed": 2.0,
+      "first_day": 3,
+      "is_boss": false,
+      "ai": "float_shoot",
+      "drops": [
+        {
+          "id": "mushroom_brown",
+          "min": 1,
+          "max": 2,
+          "chance": 0.8
+        },
+        {
+          "id": "goo",
+          "min": 1,
+          "max": 2,
+          "chance": 0.5
+        },
+        {
+          "id": "coin",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hooded_reaper",
+      "sprite": "hooded_reaper",
+      "en_name": "Tiny Reaper Who Takes His Job Seriously",
+      "ja_name": "仕事に真面目すぎる小さな死神",
+      "en_desc": "He is small. His club is not.",
+      "ja_desc": "体は小さい。こん棒は小さくない。",
+      "hp": 60,
+      "damage": 14,
+      "speed": 2.2,
+      "first_day": 4,
+      "is_boss": false,
+      "ai": "walk_smash",
+      "drops": [
+        {
+          "id": "bone",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        },
+        {
+          "id": "cloth",
+          "min": 1,
+          "max": 2,
+          "chance": 0.7
+        },
+        {
+          "id": "coin",
+          "min": 2,
+          "max": 4,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "biting_flower",
+      "sprite": "biting_flower",
+      "en_name": "Flower That Bites Back",
+      "ja_name": "噛みつき返す花",
+      "en_desc": "Please do not smell it.",
+      "ja_desc": "においを嗅がないでください。",
+      "hp": 45,
+      "damage": 12,
+      "speed": 0.0,
+      "first_day": 5,
+      "is_boss": false,
+      "ai": "stationary_bite",
+      "drops": [
+        {
+          "id": "fiber",
+          "min": 2,
+          "max": 4,
+          "chance": 1.0
+        },
+        {
+          "id": "berry",
+          "min": 1,
+          "max": 2,
+          "chance": 0.5
+        },
+        {
+          "id": "coin",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "lantern_witch",
+      "sprite": "lantern_witch",
+      "en_name": "Witch Who Is Afraid of the Dark",
+      "ja_name": "暗いのが怖い魔女",
+      "en_desc": "She brings her lantern everywhere. She throws fire at you.",
+      "ja_desc": "どこにでもランタンを持っていく。そして火を投げてくる。",
+      "hp": 55,
+      "damage": 12,
+      "speed": 2.5,
+      "first_day": 6,
+      "is_boss": false,
+      "ai": "keep_distance_throw",
+      "drops": [
+        {
+          "id": "coal",
+          "min": 1,
+          "max": 3,
+          "chance": 1.0
+        },
+        {
+          "id": "potion_small",
+          "min": 1,
+          "max": 1,
+          "chance": 0.3
+        },
+        {
+          "id": "coin",
+          "min": 2,
+          "max": 5,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boss_mountain",
+      "sprite": "boss_mountain",
+      "en_name": "The Mountain That Woke Up Angry",
+      "ja_name": "怒って目覚めた山",
+      "en_desc": "It slept for a thousand years. You woke it up.",
+      "ja_desc": "千年眠っていた。あなたが起こした。",
+      "hp": 1500,
+      "damage": 30,
+      "speed": 1.5,
+      "first_day": 5,
+      "is_boss": true,
+      "drops": [
+        {
+          "id": "ore_obsidian",
+          "min": 10,
+          "max": 20,
+          "chance": 1.0
+        },
+        {
+          "id": "gem_ruby",
+          "min": 2,
+          "max": 4,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 80,
+          "max": 120,
+          "chance": 1.0
+        }
+      ],
+      "ai": "boss_walker"
+    },
+    {
+      "id": "boss_tree",
+      "sprite": "boss_tree",
+      "en_name": "The Tree That Remembers Everything",
+      "ja_name": "すべてを覚えている樹",
+      "en_desc": "It remembers every tree you cut. Every single one.",
+      "ja_desc": "あなたが切った木を全部覚えている。一本残らず。",
+      "hp": 2500,
+      "damage": 35,
+      "speed": 0.0,
+      "first_day": 10,
+      "is_boss": true,
+      "drops": [
+        {
+          "id": "wood",
+          "min": 50,
+          "max": 80,
+          "chance": 1.0
+        },
+        {
+          "id": "gem_sapphire",
+          "min": 3,
+          "max": 5,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 150,
+          "max": 200,
+          "chance": 1.0
+        }
+      ],
+      "ai": "boss_stationary"
+    },
+    {
+      "id": "boss_crow",
+      "sprite": "boss_crow",
+      "en_name": "The Crow That Ate the Moon",
+      "ja_name": "月を食べたカラス",
+      "en_desc": "It ate the moon. Now it is still hungry.",
+      "ja_desc": "月を食べた。それでもまだお腹がすいている。",
+      "hp": 4000,
+      "damage": 40,
+      "speed": 7.0,
+      "first_day": 15,
+      "is_boss": true,
+      "drops": [
+        {
+          "id": "feather",
+          "min": 20,
+          "max": 40,
+          "chance": 1.0
+        },
+        {
+          "id": "bar_gold",
+          "min": 5,
+          "max": 10,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 300,
+          "max": 400,
+          "chance": 1.0
+        }
+      ],
+      "ai": "boss_flyer"
+    },
+    {
+      "id": "boss_gashadokuro",
+      "sprite": "boss_gashadokuro",
+      "en_name": "The Giant Who Collects Bones",
+      "ja_name": "骨を集める巨人",
+      "en_desc": "He wants one more bone for his collection. Yours.",
+      "ja_desc": "コレクションにあと1本、骨が欲しい。あなたのだ。",
+      "hp": 5500,
+      "damage": 45,
+      "speed": 0.0,
+      "first_day": 20,
+      "is_boss": true,
+      "ai": "boss_emerge",
+      "drops": [
+        {
+          "id": "bone",
+          "min": 20,
+          "max": 40,
+          "chance": 1.0
+        },
+        {
+          "id": "boss_stone",
+          "min": 1,
+          "max": 1,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 150,
+          "max": 220,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boss_squid",
+      "sprite": "boss_squid",
+      "en_name": "The Squid That Never Stops Reaching",
+      "ja_name": "手を伸ばすのをやめないイカ",
+      "en_desc": "It has many arms. It wants to hug you. Do not let it.",
+      "ja_desc": "腕がたくさんある。あなたを抱きしめたい。させないで。",
+      "hp": 6500,
+      "damage": 45,
+      "speed": 0.0,
+      "first_day": 25,
+      "is_boss": true,
+      "ai": "boss_emerge",
+      "drops": [
+        {
+          "id": "gem_sapphire",
+          "min": 4,
+          "max": 8,
+          "chance": 1.0
+        },
+        {
+          "id": "goo",
+          "min": 10,
+          "max": 20,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 180,
+          "max": 260,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boss_yamauba",
+      "sprite": "boss_yamauba",
+      "en_name": "The Granny Who Wants You for Dinner",
+      "ja_name": "あなたを夕飯にしたいおばあさん",
+      "en_desc": "Her soup is famous. Nobody knows the recipe. You will.",
+      "ja_desc": "彼女のスープは有名。誰もレシピを知らない。あなたは知ることになる。",
+      "hp": 7500,
+      "damage": 50,
+      "speed": 7.5,
+      "first_day": 30,
+      "is_boss": true,
+      "ai": "boss_runner",
+      "drops": [
+        {
+          "id": "soup",
+          "min": 3,
+          "max": 5,
+          "chance": 1.0
+        },
+        {
+          "id": "bar_gold",
+          "min": 5,
+          "max": 10,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 200,
+          "max": 300,
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boss_gentleman",
+      "sprite": "boss_gentleman",
+      "en_name": "The Gentleman Who Is Not Human",
+      "ja_name": "人間ではない紳士",
+      "en_desc": "He is very polite. He smiles too much. Run.",
+      "ja_desc": "とても礼儀正しい。笑いすぎる。逃げて。",
+      "hp": 9000,
+      "damage": 55,
+      "speed": 3.0,
+      "first_day": 35,
+      "is_boss": true,
+      "ai": "boss_two_phase",
+      "drops": [
+        {
+          "id": "bar_obsidian",
+          "min": 8,
+          "max": 14,
+          "chance": 1.0
+        },
+        {
+          "id": "gem_ruby",
+          "min": 4,
+          "max": 8,
+          "chance": 1.0
+        },
+        {
+          "id": "coin",
+          "min": 250,
+          "max": 400,
+          "chance": 1.0
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "bone_wolf",
-   "sprite": "bone_wolf",
-   "en_name": "Bad-Tempered Bone Wolf",
-   "ja_name": "機嫌の悪い骨オオカミ",
-   "en_desc": "It has no meat, so it wants yours.",
-   "ja_desc": "肉がないから、あなたの肉がほしい。",
-   "hp": 35,
-   "damage": 10,
-   "speed": 6.0,
-   "first_day": 2,
-   "is_boss": false,
-   "drops": [
-    {
-     "id": "bone",
-     "min": 1,
-     "max": 3,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 2,
-     "max": 5,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "rotten_puppet",
-   "sprite": "rotten_puppet",
-   "en_name": "Creaky Rotten Puppet",
-   "ja_name": "きしむ腐った人形",
-   "en_desc": "Nobody is pulling its strings. That is the scary part.",
-   "ja_desc": "誰も糸を引いていない。そこが怖い。",
-   "hp": 60,
-   "damage": 14,
-   "speed": 2.0,
-   "first_day": 3,
-   "is_boss": false,
-   "drops": [
-    {
-     "id": "wood",
-     "min": 2,
-     "max": 5,
-     "chance": 1.0
-    },
-    {
-     "id": "cloth",
-     "min": 0,
-     "max": 1,
-     "chance": 0.5
-    },
-    {
-     "id": "coin",
-     "min": 3,
-     "max": 6,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "eyeball_bat",
-   "sprite": "eyeball_bat",
-   "en_name": "Nosy Eyeball Bat",
-   "ja_name": "詮索好きな目玉コウモリ",
-   "en_desc": "It wants to see everything you do.",
-   "ja_desc": "あなたのすることを全部見たがる。",
-   "hp": 25,
-   "damage": 8,
-   "speed": 5.0,
-   "first_day": 2,
-   "is_boss": false,
-   "drops": [
-    {
-     "id": "feather",
-     "min": 1,
-     "max": 2,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 1,
-     "max": 4,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "pebble_goblin",
-   "sprite": "pebble_goblin",
-   "en_name": "Pebble-Throwing Goblin",
-   "ja_name": "小石を投げる小鬼",
-   "en_desc": "Small, rude, and very good at throwing.",
-   "ja_desc": "小さくて、失礼で、投げるのがとてもうまい。",
-   "hp": 40,
-   "damage": 9,
-   "speed": 4.0,
-   "first_day": 4,
-   "is_boss": false,
-   "drops": [
-    {
-     "id": "stone",
-     "min": 2,
-     "max": 6,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 3,
-     "max": 8,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "skeleton_archer",
-   "sprite": "skeleton_archer",
-   "en_name": "Skeleton Who Never Misses",
-   "ja_name": "決して外さない骸骨",
-   "en_desc": "It never misses. It says so itself.",
-   "ja_desc": "決して外さない。本人がそう言っている。",
-   "hp": 55,
-   "damage": 12,
-   "speed": 2.5,
-   "first_day": 6,
-   "is_boss": false,
-   "drops": [
-    {
-     "id": "bone",
-     "min": 2,
-     "max": 4,
-     "chance": 1.0
-    },
-    {
-     "id": "arrow_stone",
-     "min": 3,
-     "max": 8,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 5,
-     "max": 10,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "boss_mountain",
-   "sprite": "boss_mountain",
-   "en_name": "The Mountain That Woke Up Angry",
-   "ja_name": "怒って目覚めた山",
-   "en_desc": "It slept for a thousand years. You woke it up.",
-   "ja_desc": "千年眠っていた。あなたが起こした。",
-   "hp": 1500,
-   "damage": 30,
-   "speed": 1.5,
-   "first_day": 5,
-   "is_boss": true,
-   "drops": [
-    {
-     "id": "ore_obsidian",
-     "min": 10,
-     "max": 20,
-     "chance": 1.0
-    },
-    {
-     "id": "gem_ruby",
-     "min": 2,
-     "max": 4,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 80,
-     "max": 120,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "boss_tree",
-   "sprite": "boss_tree",
-   "en_name": "The Tree That Remembers Everything",
-   "ja_name": "すべてを覚えている樹",
-   "en_desc": "It remembers every tree you cut. Every single one.",
-   "ja_desc": "あなたが切った木を全部覚えている。一本残らず。",
-   "hp": 2500,
-   "damage": 35,
-   "speed": 0.0,
-   "first_day": 10,
-   "is_boss": true,
-   "drops": [
-    {
-     "id": "wood",
-     "min": 50,
-     "max": 80,
-     "chance": 1.0
-    },
-    {
-     "id": "gem_sapphire",
-     "min": 3,
-     "max": 5,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 150,
-     "max": 200,
-     "chance": 1.0
-    }
-   ]
-  },
-  {
-   "id": "boss_crow",
-   "sprite": "boss_crow",
-   "en_name": "The Crow That Ate the Moon",
-   "ja_name": "月を食べたカラス",
-   "en_desc": "It ate the moon. Now it is still hungry.",
-   "ja_desc": "月を食べた。それでもまだお腹がすいている。",
-   "hp": 4000,
-   "damage": 40,
-   "speed": 7.0,
-   "first_day": 15,
-   "is_boss": true,
-   "drops": [
-    {
-     "id": "feather",
-     "min": 20,
-     "max": 40,
-     "chance": 1.0
-    },
-    {
-     "id": "bar_gold",
-     "min": 5,
-     "max": 10,
-     "chance": 1.0
-    },
-    {
-     "id": "coin",
-     "min": 300,
-     "max": 400,
-     "chance": 1.0
-    }
-   ]
-  }
- ]
+  ]
 }

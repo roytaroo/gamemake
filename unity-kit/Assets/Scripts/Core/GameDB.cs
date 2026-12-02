@@ -23,7 +23,7 @@ namespace Game.Core
     [Serializable] public class DropDef { public string id; public int min, max; public float chance; }
     [Serializable] public class EnemyDef
     {
-        public string id, sprite, en_name, ja_name, en_desc, ja_desc;
+        public string id, sprite, en_name, ja_name, en_desc, ja_desc, ai;
         public int hp, damage, first_day;
         public float speed;
         public bool is_boss;

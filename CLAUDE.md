@@ -130,11 +130,9 @@ python tools/apply_labels.py                        # Game/Assets/Art へ書き�
   `Game/` が無いので Unity への書き出しはまだ。PCで `python tools/apply_labels.py` → GameKit > Reimport Art → Build Animation Clips。
   切り出し設定は `art/slice_config.json`（破片が多いシートは target_height でなく scale+gap+smooth を指定）。
   `apply_labels.py` にグループ単位の `resize` と `fit`（タイルを16×16に合わせる）を追加した。
-- **次の作業: データを絵に合わせる**（だいきの了承待ち）
-  - enemies.json: 絵のザコは hooded_reaper / bone_wolf / lost_ghost / eyeball_bat / shadow_slime / spore_jelly / biting_flower / lantern_witch。
-    rotten_puppet・pebble_goblin・skeleton_archer は絵が無いので削除か差し替え。ボス4体（boss_gashadokuro / boss_squid / boss_yamauba / boss_gentleman）を追加。
-    既存3ボスと入れ替えか追加かは未決定。
-  - items.json: 05_materials の食べ物（food_*・fish_* など）と 04_tools の余り（staff・dagger 等）をデータに追加するか検討。
+- enemies.json を絵に合わせて更新済み（ザコ8種＋ボス7体、`ai` 項目を追加、GameDB.EnemyDef にも追加）。GAME_DESIGN 6章も更新。
+  ボスは既存3体＋新4体の追加（5日ごと: 岩山5/樹10/大ガラス15/がしゃどくろ20/イカ25/山姥30/紳士35）。
+- 検討中: items.json に 05_materials の食べ物（food_*・fish_* など）や 04_tools の余り、ボスドロップ武器（drop_*）を追加するか。
 - ボス教訓: プレイヤー画像を添付したり「プレイヤーの◯倍」と指定すると、ChatGPTはちびキャラになる。
 - GitHubのブラウザアップロードは1回の合計サイズに上限あり。数枚ずつに分ければ通る。
 - 未検証: unity-kit の C#（GameKit, Core）はコンパイル未確認。Phase 0 で確認・修正する。
