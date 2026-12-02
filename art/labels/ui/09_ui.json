@@ -1,0 +1,59 @@
+{
+ "pivot": "center",
+ "groups": [
+  {
+   "kind": "singles",
+   "row": 0,
+   "names": [
+    "heart_full",
+    "heart_half",
+    "heart_empty",
+    "hunger_full",
+    "hunger_half",
+    "hunger_empty",
+    "stamina_full",
+    "stamina_half",
+    "stamina_empty"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 1,
+   "names": [
+    "slot",
+    "slot_selected",
+    "panel_bar",
+    "button",
+    "button_pressed",
+    "speech_bubble"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 2,
+   "names": [
+    "icon_sun",
+    "icon_moon",
+    "icon_raid",
+    "bossbar_frame",
+    "bossbar_fill"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 3,
+   "names": [
+    "glow_common",
+    "glow_uncommon",
+    "glow_legendary",
+    "glow_cursed",
+    "cursor",
+    "mine_corner_tl",
+    "mine_corner_bl",
+    "mine_corner_tr",
+    "mine_corner_br",
+    "icon_talk"
+   ]
+  }
+ ]
+}

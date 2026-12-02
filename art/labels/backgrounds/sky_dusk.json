@@ -1,0 +1,9 @@
+{
+ "groups": [
+  {
+   "name": "bg_sky_dusk",
+   "kind": "background",
+   "sprite": "r00c00"
+  }
+ ]
+}

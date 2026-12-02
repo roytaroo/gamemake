@@ -1,0 +1,33 @@
+{
+ "groups": [
+  {
+   "name": "boss_gentleman_true_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 0,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_gentleman_stab",
+   "kind": "anim",
+   "fps": 14,
+   "loop": true,
+   "row": 1,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_gentleman_hurt",
+   "kind": "single",
+   "sprite": "r02c00"
+  },
+  {
+   "name": "boss_gentleman_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": true,
+   "row": 2,
+   "cols": "1-3"
+  }
+ ]
+}

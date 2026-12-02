@@ -1,0 +1,86 @@
+{
+ "groups": [
+  {
+   "name": "fx_slash",
+   "kind": "anim",
+   "row": 0,
+   "cols": "0-4",
+   "fps": 18,
+   "loop": false
+  },
+  {
+   "name": "fx_hit",
+   "kind": "anim",
+   "row": 1,
+   "cols": "0-3",
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "name": "fx_smoke",
+   "kind": "anim",
+   "row": 1,
+   "cols": "4-6",
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "name": "fx_dirt",
+   "kind": "anim",
+   "row": 2,
+   "cols": "0-3",
+   "fps": 12,
+   "loop": false
+  },
+  {
+   "name": "fx_stone",
+   "kind": "anim",
+   "row": 2,
+   "cols": "4-7",
+   "fps": 12,
+   "loop": false
+  },
+  {
+   "name": "fx_explosion",
+   "kind": "anim",
+   "row": 3,
+   "cols": "0-5",
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "name": "fx_sparkle",
+   "kind": "anim",
+   "row": 4,
+   "cols": "0-2",
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "fx_heal",
+   "kind": "anim",
+   "row": 4,
+   "cols": "3-6",
+   "fps": 10,
+   "loop": false,
+   "pivot": "bottom"
+  },
+  {
+   "name": "fx_curse",
+   "kind": "anim",
+   "row": 4,
+   "cols": "7-10",
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "name": "fx_raid_pillar",
+   "kind": "anim",
+   "row": 5,
+   "cols": "0-3",
+   "fps": 8,
+   "loop": true,
+   "pivot": "bottom"
+  }
+ ]
+}

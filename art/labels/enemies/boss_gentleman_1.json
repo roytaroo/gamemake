@@ -1,0 +1,28 @@
+{
+ "groups": [
+  {
+   "name": "boss_gentleman_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 0,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_gentleman_cane",
+   "kind": "anim",
+   "fps": 12,
+   "loop": true,
+   "row": 1,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_gentleman_transform",
+   "kind": "anim",
+   "fps": 8,
+   "loop": true,
+   "row": 2,
+   "cols": "0-3"
+  }
+ ]
+}

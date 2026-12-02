@@ -1,10 +1,6 @@
 {
   "_説明": "シートごとの切り出し設定。キーは art/raw からの相対パス（* 使用可）。例: \"enemies/02_enemies.png\": {\"tol\": 40, \"gap\": 0, \"scale\": 4}",
-  "_項目": "bg=背景色(#RRGGBB/auto) tol=背景とみなす色差 gap=くっつける距離 attach=破片を吸着する距離比 min_area=捨てる破片の大きさ scale=1ドットのpx数 colors=減色数 whole=切り分けない bands=wholeのとき縦にN等分 target_height=素材の高さ(中央値)をこのpxに縮小（ドット格子が無いAI絵はこれを使う）",
-  "backgrounds/11_sky.png": {
-    "whole": true,
-    "bands": 3
-  },
+  "_項目": "bg=背景色(#RRGGBB/auto) tol=背景とみなす色差 gap=くっつける距離 attach=破片を吸着する距離比 min_area=捨てる破片の大きさ scale=1ドットのpx数 colors=減色数 whole=切り分けない bands=wholeのとき縦にN等分 target_height=素材の高さ(中央値)をこのpxに縮小（ドット格子が無いAI絵はこれを使う） smooth=縮小を面積平均にする（scale指定でAI絵を縮めるとき true）",
   "backgrounds/12_cave.png": {
     "whole": true
   },
@@ -13,5 +9,70 @@
   },
   "items/*": {
     "target_height": 24
+  },
+  "backgrounds/*": {
+    "whole": true,
+    "scale": 3,
+    "smooth": true
+  },
+  "enemies/02_enemies.png": {
+    "target_height": 28
+  },
+  "enemies/03_bosses.png": {
+    "target_height": 72
+  },
+  "enemies/boss_gashadokuro_*": {
+    "target_height": 120
+  },
+  "enemies/boss_yamauba_*": {
+    "target_height": 100
+  },
+  "enemies/boss_gentleman_*": {
+    "target_height": 110
+  },
+  "enemies/boss_squid_*": {
+    "target_height": 110
+  },
+  "tiles/*": {
+    "target_height": 16
+  },
+  "furniture/*": {
+    "target_height": 24
+  },
+  "ui/*": {
+    "target_height": 14
+  },
+  "effects/*": {
+    "target_height": 24
+  },
+  "effects/boss_effects.png": {
+    "target_height": 0,
+    "scale": 3,
+    "gap": 10,
+    "smooth": true
+  },
+  "enemies/boss_gashadokuro_2.png": {
+    "target_height": 0,
+    "scale": 2.49,
+    "gap": 4,
+    "smooth": true
+  },
+  "enemies/boss_yamauba_2.png": {
+    "target_height": 0,
+    "scale": 3.23,
+    "gap": 6,
+    "smooth": true
+  },
+  "enemies/boss_squid_1.png": {
+    "target_height": 0,
+    "scale": 2.6,
+    "gap": 4,
+    "smooth": true
+  },
+  "effects/10_effects.png": {
+    "target_height": 0,
+    "scale": 3,
+    "gap": 10,
+    "smooth": true
   }
 }

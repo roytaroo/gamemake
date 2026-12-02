@@ -1,0 +1,117 @@
+{
+ "groups": [
+  {
+   "kind": "singles",
+   "row": 0,
+   "names": [
+    "door_wood",
+    "door_wood_open",
+    "door_iron",
+    "door_iron_open",
+    "platform_wood",
+    "fence",
+    "fence_iron",
+    "banner_red",
+    "banner_blue",
+    "banner_torn",
+    "lamp_post_dark",
+    "lamp_post",
+    "street_lamp"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 1,
+   "names": [
+    "workbench",
+    "furnace",
+    null,
+    null,
+    "anvil",
+    "cauldron",
+    "alchemy_table",
+    "sawbench",
+    "campfire",
+    null,
+    "spike_trap_crystal",
+    "altar"
+   ]
+  },
+  {
+   "name": "furnace_loop",
+   "kind": "anim",
+   "frames": [
+    "r01c02",
+    "r01c03"
+   ],
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "kind": "singles",
+   "row": 2,
+   "names": [
+    "chest_common",
+    "chest_common_open",
+    "chest_uncommon",
+    "chest_uncommon_open",
+    "chest_legendary",
+    "chest_legendary_open",
+    "barrel",
+    "storage_box",
+    "bookshelf",
+    "shelf",
+    "wardrobe",
+    "bed",
+    "bed_blue",
+    "table_small",
+    "chair",
+    "table",
+    "round_table",
+    "dresser"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 3,
+   "names": [
+    "torch",
+    "torch_wall",
+    "campfire_small",
+    "brazier",
+    "candelabra",
+    "chandelier",
+    "candle",
+    "candles",
+    "potted_plant",
+    "flower_box",
+    "hanging_roots",
+    "vine",
+    "deco_mushroom_white",
+    "deco_mushroom_big",
+    "crystal_big",
+    "crystal_small"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 4,
+   "names": [
+    "spike_trap",
+    "spike_trap_iron",
+    "saw_trap",
+    "saw_trap_big",
+    "turret",
+    "cannon",
+    "stump_chopper",
+    "pressure_plate",
+    "spring_pad",
+    "lever",
+    "gate_wood",
+    "gate_iron",
+    "portal_stone",
+    "portal_dark"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "pivot": "center",
+ "groups": [
+  {
+   "kind": "singles",
+   "row": 0,
+   "names": [
+    "block_grass",
+    "block_dirt",
+    "block_stone",
+    "block_cobble",
+    "block_mossy",
+    "block_sand",
+    "block_snow",
+    "block_ice",
+    "block_magma",
+    "block_deepstone",
+    "block_sandstone",
+    "block_crystal_stone",
+    "block_planks",
+    "block_dark_planks"
+   ],
+   "fit": [
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 1,
+   "names": [
+    "tile_ore_copper",
+    "tile_ore_iron",
+    "tile_ore_gold",
+    "tile_ore_sapphire",
+    "tile_ore_ruby",
+    "tile_ore_obsidian",
+    "tile_ore_coal",
+    null,
+    "block_dark_bricks",
+    "block_bricks",
+    "block_grey_bricks",
+    "block_red_bricks",
+    "block_sand_bricks",
+    "block_carved_stone",
+    "block_tile_floor"
+   ],
+   "fit": [
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 3,
+   "names": [
+    "water_deep",
+    "water_deep_2",
+    "block_ice_frame",
+    "lava",
+    "water_body",
+    "snow_stone",
+    "grass_dark",
+    "grass_red",
+    "grass_top_dirt",
+    "snow_top_stone",
+    "water_top"
+   ],
+   "fit": [
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 2,
+   "names": [
+    "deco_log",
+    "deco_roots",
+    "deco_bones",
+    "deco_berry_bush",
+    "deco_dead_bush",
+    "deco_mushroom_red",
+    "deco_mushroom_blue",
+    "deco_crystal",
+    "deco_stalactite",
+    "deco_icicle",
+    "deco_lava_drip",
+    "deco_vines",
+    "deco_bench",
+    "deco_ladder",
+    "deco_chain",
+    "deco_hanging_lantern"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 3,
+   "cols": "11-14",
+   "names": [
+    "deco_arch",
+    "deco_pillar",
+    "deco_banner_red",
+    "deco_banner_blue"
+   ]
+  }
+ ]
+}

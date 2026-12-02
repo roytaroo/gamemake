@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "name": "boss_gashadokuro_spit",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    "r00c00",
+    "r00c01",
+    "r00c02",
+    "r00c03",
+    "r04c02+r04c03"
+   ]
+  },
+  {
+   "name": "boss_gashadokuro_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": false,
+   "frames": [
+    "r03c00",
+    "r03c01",
+    "r03c03+r02c00+r03c02+r03c04+r01c00",
+    "r03c05+r01c01+r01c02+r01c03+r02c01+r02c02+r02c03+r03c06+r03c07+r03c08"
+   ]
+  },
+  {
+   "name": "boss_gashadokuro_hurt",
+   "kind": "single",
+   "sprite": "r04c00+r04c01"
+  }
+ ]
+}

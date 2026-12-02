@@ -1,0 +1,114 @@
+{
+ "groups": [
+  {
+   "name": "pu_brave_mushroom",
+   "kind": "single",
+   "sprite": "r03c00"
+  },
+  {
+   "name": "pu_light_shoes",
+   "kind": "single",
+   "sprite": "r03c09"
+  },
+  {
+   "name": "pu_tiny_shield",
+   "kind": "single",
+   "sprite": "r00c01"
+  },
+  {
+   "name": "pu_warm_milk",
+   "kind": "single",
+   "sprite": "r02c08"
+  },
+  {
+   "name": "pu_old_bread",
+   "kind": "single",
+   "sprite": "r02c06"
+  },
+  {
+   "name": "pu_bouncy_spring",
+   "kind": "single",
+   "sprite": "r04c03"
+  },
+  {
+   "name": "pu_shy_candle",
+   "kind": "single",
+   "sprite": "r04c00"
+  },
+  {
+   "name": "pu_heavy_wallet",
+   "kind": "single",
+   "sprite": "r05c10"
+  },
+  {
+   "name": "pu_patience_acorn",
+   "kind": "single",
+   "sprite": "r03c07"
+  },
+  {
+   "name": "pu_wolf_fang",
+   "kind": "single",
+   "sprite": "r03c10"
+  },
+  {
+   "name": "pu_bottled_lightning",
+   "kind": "single",
+   "sprite": "r00c04"
+  },
+  {
+   "name": "pu_four_leaf",
+   "kind": "single",
+   "sprite": "r03c03"
+  },
+  {
+   "name": "pu_late_hourglass",
+   "kind": "single",
+   "sprite": "r05c08"
+  },
+  {
+   "name": "pu_clingy_magnet",
+   "kind": "single",
+   "sprite": "r01c11"
+  },
+  {
+   "name": "pu_bone_ring",
+   "kind": "single",
+   "sprite": "r01c06"
+  },
+  {
+   "name": "pu_fallen_star",
+   "kind": "single",
+   "sprite": "r01c05"
+  },
+  {
+   "name": "pu_forgotten_crown",
+   "kind": "single",
+   "sprite": "r01c10"
+  },
+  {
+   "name": "pu_flame_feather",
+   "kind": "single",
+   "sprite": "r04c04"
+  },
+  {
+   "name": "pu_liar_mask",
+   "kind": "single",
+   "sprite": "r00c05"
+  },
+  {
+   "name": "pu_cold_heart",
+   "kind": "single",
+   "sprite": "r04c11"
+  },
+  {
+   "name": "pu_shiny_apple",
+   "kind": "single",
+   "sprite": "r02c03"
+  },
+  {
+   "name": "chest_icon_gold",
+   "kind": "single",
+   "sprite": "r05c12"
+  }
+ ]
+}

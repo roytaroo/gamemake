@@ -452,7 +452,7 @@ def process(path: Path, cli: dict, config: dict) -> dict:
         assign_rows(sprites)
 
     # target_height: 「この行の素材の高さを N px にする」で倍率を決める（ドット格子が無いAI絵向け）
-    smooth = False
+    smooth = bool(opts.get("smooth", False))  # AI絵（格子なし）を scale 指定で縮める時は true
     th_opt = opts.get("target_height")
     if th_opt and sprites:
         hs = [s.y1 - s.y0 for s in sprites]

@@ -1,0 +1,93 @@
+{
+ "groups": [
+  {
+   "name": "drop_rock_sword",
+   "kind": "single",
+   "sprite": "r00c10",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_rock_hammer",
+   "kind": "single",
+   "sprite": "r00c11",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_rock_ring",
+   "kind": "single",
+   "sprite": "r00c12",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_thorn_scythe",
+   "kind": "single",
+   "sprite": "r05c10",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_thorn_staff",
+   "kind": "single",
+   "sprite": "r05c11",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_thorn_wreath",
+   "kind": "single",
+   "sprite": "r05c12",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_crow_blade",
+   "kind": "single",
+   "sprite": "r06c13",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_crow_bow",
+   "kind": "single",
+   "sprite": "r06c14",
+   "resize": 0.5
+  },
+  {
+   "name": "drop_crow_amulet",
+   "kind": "single",
+   "sprite": "r06c15",
+   "resize": 0.5
+  },
+  {
+   "name": "fx_rock_burst",
+   "kind": "single",
+   "sprite": "r00c00"
+  },
+  {
+   "name": "fx_rock_ring",
+   "kind": "single",
+   "sprite": "r00c07"
+  },
+  {
+   "name": "fx_root_burst",
+   "kind": "single",
+   "sprite": "r05c00"
+  },
+  {
+   "name": "fx_root_burst_2",
+   "kind": "single",
+   "sprite": "r05c05"
+  },
+  {
+   "name": "fx_petal_burst",
+   "kind": "single",
+   "sprite": "r05c08"
+  },
+  {
+   "name": "fx_feather_burst",
+   "kind": "single",
+   "sprite": "r06c05"
+  },
+  {
+   "name": "fx_feather_ring",
+   "kind": "single",
+   "sprite": "r06c09"
+  }
+ ]
+}

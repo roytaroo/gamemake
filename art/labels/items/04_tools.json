@@ -1,0 +1,116 @@
+{
+ "groups": [
+  {
+   "kind": "singles",
+   "row": 0,
+   "names": [
+    "pickaxe_wood",
+    "pickaxe_stone",
+    "pickaxe_iron",
+    "pickaxe_gold",
+    "pickaxe_obsidian",
+    "axe_wood",
+    "axe_stone",
+    "axe_iron",
+    "axe_gold",
+    "axe_obsidian",
+    "axe_frost"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 1,
+   "names": [
+    "sword_wood",
+    "sword_stone",
+    "sword_iron",
+    "sword_gold",
+    "sword_obsidian",
+    "sword_copper",
+    "sword_leaf",
+    "dagger_iron",
+    "dagger_gold",
+    "dagger_shadow",
+    "scythe_iron"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 2,
+   "names": [
+    "bow_wood",
+    "bow_bone",
+    "bow_gold",
+    "bow_iron",
+    "bow_flower",
+    "crossbow",
+    "quiver",
+    "arrow_stone",
+    "arrow_fire",
+    "arrow_poison",
+    "arrow_iron",
+    "spear",
+    "trident"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 3,
+   "names": [
+    "staff_wood",
+    "wand_sapphire",
+    "staff_orb",
+    "wand_frost",
+    "wand_fire",
+    "wand_sun",
+    "staff_crook",
+    "wand_flower",
+    "spellbook",
+    "scroll",
+    "lantern",
+    "bomb",
+    "lasso"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 4,
+   "names": [
+    "fishing_rod",
+    "bug_net",
+    "bucket",
+    "watering_can",
+    "hammer_wood",
+    "hammer_stone",
+    "chisel",
+    "shears",
+    "key_gold",
+    "key_iron",
+    "chest_icon_wood",
+    "backpack",
+    "clay_pot",
+    "sack"
+   ]
+  },
+  {
+   "kind": "singles",
+   "row": 5,
+   "names": [
+    "potion_orange",
+    "potion_blue",
+    "potion_amber",
+    "potion_yellow",
+    "potion_milk",
+    "hourglass",
+    "compass",
+    "pocket_watch",
+    "spyglass",
+    "shield_wood",
+    "shield_iron",
+    "shield_gold",
+    "shield_shadow",
+    "shield_frost"
+   ]
+  }
+ ]
+}

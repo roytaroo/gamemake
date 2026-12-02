@@ -1,0 +1,9 @@
+{
+ "groups": [
+  {
+   "name": "bg_cave",
+   "kind": "background",
+   "sprite": "r00c00"
+  }
+ ]
+}

@@ -10,6 +10,8 @@ Game/Assets/Art/ 以下に PNG と art_index.json を生成します。
 {
   "pivot": "bottom",            // bottom(足元) / center。省略時はカテゴリで自動
   "resize": 1.0,                // このシートだけ追加で拡大縮小したい場合（例 0.5）
+  "fit": [16, 16],              // 単体スプライトをこの大きさに合わせる（地形タイル用。グループごとにも書ける）
+  （グループごとに "resize" を書くと、そのグループだけ拡大縮小。NEARESTなので 0.5 など整数分の1を推奨）
   "groups": [
     {"name": "player_idle", "kind": "anim", "row": 0, "cols": "0-3", "fps": 6, "loop": true},
     {"name": "player_attack", "kind": "anim",
@@ -199,7 +201,7 @@ def main(argv=None):
                     if len(g["names"]) > len(cols):
                         errors.append(f"{rel} groups[{gi}]: names が列数({len(cols)})より多い")
                     for n, sid in items:
-                        g2 = {"name": n, "kind": "single", "sprite": sid, "pivot": pivot}
+                        g2 = {"name": n, "kind": "single", "sprite": sid, "pivot": pivot, **({"fit": g["fit"]} if "fit" in g else {})}
                         label.setdefault("_expanded", []).append(g2)
                     continue
                 group_list = [g]
@@ -227,7 +229,7 @@ def main(argv=None):
                         specs = [f"r{row:02d}c{c:02d}" for c in parse_cols(g.get("cols"), sheet.cols_in_row(row))]
                     if not specs:
                         raise ValueError("フレームが0枚です")
-                    frames = [resized(sheet.load(s)[0], k) for s in specs]
+                    frames = [resized(sheet.load(s)[0], float(g.get("resize", k))) for s in specs]
                     frames = align_frames(frames, pivot)
                     paths = []
                     for i, im in enumerate(frames):
@@ -239,7 +241,10 @@ def main(argv=None):
                                     "fps": float(g.get("fps", 10)), "loop": bool(g.get("loop", True)),
                                     "frames": paths, "size": list(frames[0].size)})
                 elif kind in ("single", "background"):
-                    im = resized(sheet.load(g["sprite"])[0], k)
+                    im = resized(sheet.load(g["sprite"])[0], float(g.get("resize", k)))
+                    fit = g.get("fit", label.get("fit"))  # 例 [16, 16]: タイルをぴったりこの大きさにする
+                    if fit:
+                        im = im.resize((int(fit[0]), int(fit[1])), Image.Resampling.NEAREST)
                     root = bg_root if kind == "background" else sprite_root / category
                     out = root / f"{name}.png"
                     if not a.check:

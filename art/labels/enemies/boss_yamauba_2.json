@@ -1,0 +1,32 @@
+{
+ "groups": [
+  {
+   "name": "boss_yamauba_splash",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    "r00c00",
+    "r00c01",
+    "r00c02",
+    "r00c03",
+    "r02c01",
+    "r02c02",
+    "r02c03"
+   ]
+  },
+  {
+   "name": "boss_yamauba_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": true,
+   "row": 1,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_yamauba_hurt",
+   "kind": "single",
+   "sprite": "r02c00"
+  }
+ ]
+}

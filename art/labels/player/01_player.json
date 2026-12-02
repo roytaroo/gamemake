@@ -1,0 +1,108 @@
+{
+ "groups": [
+  {
+   "name": "player_idle",
+   "kind": "anim",
+   "row": 0,
+   "cols": "0-5",
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "name": "player_walk",
+   "kind": "anim",
+   "row": 0,
+   "cols": "6-12",
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "player_run",
+   "kind": "anim",
+   "row": 1,
+   "cols": "0-7",
+   "fps": 12,
+   "loop": true
+  },
+  {
+   "name": "player_jump_rise",
+   "kind": "anim",
+   "row": 2,
+   "cols": "0-2",
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "name": "player_jump_apex",
+   "kind": "anim",
+   "row": 2,
+   "cols": "3-4",
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "name": "player_jump_fall",
+   "kind": "anim",
+   "row": 2,
+   "cols": "5-7",
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "player_land",
+   "kind": "anim",
+   "row": 2,
+   "cols": "8-9",
+   "fps": 12,
+   "loop": false
+  },
+  {
+   "name": "player_attack",
+   "kind": "anim",
+   "row": 3,
+   "cols": "0-9",
+   "fps": 18,
+   "loop": false
+  },
+  {
+   "name": "player_mine",
+   "kind": "anim",
+   "row": 4,
+   "cols": "0-8",
+   "fps": 14,
+   "loop": true
+  },
+  {
+   "name": "player_chop",
+   "kind": "anim",
+   "row": 5,
+   "cols": "3-6",
+   "fps": 12,
+   "loop": true
+  },
+  {
+   "name": "player_eat",
+   "kind": "anim",
+   "row": 5,
+   "cols": "7-10",
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "name": "player_hurt",
+   "kind": "anim",
+   "row": 6,
+   "cols": "1-2",
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "name": "player_death",
+   "kind": "anim",
+   "row": 7,
+   "cols": "3-9",
+   "fps": 10,
+   "loop": false
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "groups": [
+  {
+   "name": "hooded_reaper_walk",
+   "kind": "anim",
+   "fps": 10,
+   "loop": true,
+   "row": 0,
+   "cols": "0-3"
+  },
+  {
+   "name": "hooded_reaper_attack",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "row": 0,
+   "cols": "4-6"
+  },
+  {
+   "name": "hooded_reaper_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 0,
+   "cols": "10-12"
+  },
+  {
+   "name": "bone_wolf_run",
+   "kind": "anim",
+   "fps": 12,
+   "loop": true,
+   "row": 1,
+   "cols": "0-4"
+  },
+  {
+   "name": "bone_wolf_pounce",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "row": 1,
+   "cols": "5-9"
+  },
+  {
+   "name": "bone_wolf_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 1,
+   "cols": "10-13"
+  },
+  {
+   "name": "lost_ghost_float",
+   "kind": "anim",
+   "fps": 8,
+   "loop": true,
+   "row": 2,
+   "cols": "0-7"
+  },
+  {
+   "name": "lost_ghost_attack",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 2,
+   "cols": "8-9"
+  },
+  {
+   "name": "lost_ghost_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 2,
+   "cols": "10-13"
+  },
+  {
+   "name": "eyeball_bat_fly",
+   "kind": "anim",
+   "fps": 12,
+   "loop": true,
+   "row": 3,
+   "cols": "0-4"
+  },
+  {
+   "name": "eyeball_bat_dive",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "row": 3,
+   "cols": "5-10"
+  },
+  {
+   "name": "eyeball_bat_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 3,
+   "cols": "11-13"
+  },
+  {
+   "name": "shadow_slime_hop",
+   "kind": "anim",
+   "fps": 10,
+   "loop": true,
+   "row": 4,
+   "cols": "0-6"
+  },
+  {
+   "name": "shadow_slime_spit",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 4,
+   "cols": "7-9"
+  },
+  {
+   "name": "shadow_slime_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 4,
+   "cols": "10-13"
+  },
+  {
+   "name": "spore_jelly_float",
+   "kind": "anim",
+   "fps": 8,
+   "loop": true,
+   "row": 5,
+   "cols": "0-6"
+  },
+  {
+   "name": "spore_jelly_attack",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 5,
+   "cols": "7-9"
+  },
+  {
+   "name": "spore_jelly_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 5,
+   "cols": "10-12"
+  },
+  {
+   "name": "biting_flower_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 6,
+   "cols": "0-4"
+  },
+  {
+   "name": "biting_flower_bite",
+   "kind": "anim",
+   "fps": 14,
+   "loop": false,
+   "row": 6,
+   "cols": "5-9"
+  },
+  {
+   "name": "biting_flower_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 6,
+   "cols": "10-12"
+  },
+  {
+   "name": "lantern_witch_walk",
+   "kind": "anim",
+   "fps": 10,
+   "loop": true,
+   "row": 7,
+   "cols": "0-3"
+  },
+  {
+   "name": "lantern_witch_attack",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "row": 7,
+   "cols": "4-9"
+  },
+  {
+   "name": "lantern_witch_death",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "row": 7,
+   "cols": "10-12"
+  }
+ ]
+}

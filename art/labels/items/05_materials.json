@@ -1,0 +1,174 @@
+{
+ "groups": [
+  {
+   "name": "goo",
+   "kind": "single",
+   "sprite": "r01c04"
+  },
+  {
+   "name": "rope",
+   "kind": "single",
+   "sprite": "r01c08"
+  },
+  {
+   "name": "berry",
+   "kind": "single",
+   "sprite": "r03c05"
+  },
+  {
+   "name": "potion_big",
+   "kind": "single",
+   "sprite": "r05c00"
+  },
+  {
+   "name": "pu_dragon_heart",
+   "kind": "single",
+   "sprite": "r00c09"
+  },
+  {
+   "name": "food_watermelon",
+   "kind": "single",
+   "sprite": "r03c02"
+  },
+  {
+   "name": "food_orange",
+   "kind": "single",
+   "sprite": "r03c03"
+  },
+  {
+   "name": "food_strawberry",
+   "kind": "single",
+   "sprite": "r03c04"
+  },
+  {
+   "name": "food_banana",
+   "kind": "single",
+   "sprite": "r03c06"
+  },
+  {
+   "name": "food_rice",
+   "kind": "single",
+   "sprite": "r04c00"
+  },
+  {
+   "name": "food_miso_soup",
+   "kind": "single",
+   "sprite": "r04c01"
+  },
+  {
+   "name": "food_ramen",
+   "kind": "single",
+   "sprite": "r04c02"
+  },
+  {
+   "name": "food_curry",
+   "kind": "single",
+   "sprite": "r04c03"
+  },
+  {
+   "name": "food_cake",
+   "kind": "single",
+   "sprite": "r04c04"
+  },
+  {
+   "name": "food_pudding",
+   "kind": "single",
+   "sprite": "r04c05"
+  },
+  {
+   "name": "food_cookie",
+   "kind": "single",
+   "sprite": "r04c06"
+  },
+  {
+   "name": "food_donut",
+   "kind": "single",
+   "sprite": "r04c07"
+  },
+  {
+   "name": "food_cupcake",
+   "kind": "single",
+   "sprite": "r04c08"
+  },
+  {
+   "name": "food_chocolate",
+   "kind": "single",
+   "sprite": "r04c09"
+  },
+  {
+   "name": "fish_tuna",
+   "kind": "single",
+   "sprite": "r06c00"
+  },
+  {
+   "name": "fish_shrimp",
+   "kind": "single",
+   "sprite": "r06c01"
+  },
+  {
+   "name": "fish_crab",
+   "kind": "single",
+   "sprite": "r06c02"
+  },
+  {
+   "name": "fish_squid",
+   "kind": "single",
+   "sprite": "r06c03"
+  },
+  {
+   "name": "fish_salmon",
+   "kind": "single",
+   "sprite": "r06c04"
+  },
+  {
+   "name": "seaweed",
+   "kind": "single",
+   "sprite": "r02c08"
+  },
+  {
+   "name": "seashell",
+   "kind": "single",
+   "sprite": "r02c09"
+  },
+  {
+   "name": "honey",
+   "kind": "single",
+   "sprite": "r06c07"
+  },
+  {
+   "name": "flower_blue",
+   "kind": "single",
+   "sprite": "r02c05"
+  },
+  {
+   "name": "flower_red",
+   "kind": "single",
+   "sprite": "r02c04"
+  },
+  {
+   "name": "herb",
+   "kind": "single",
+   "sprite": "r02c01"
+  },
+  {
+   "name": "cotton",
+   "kind": "single",
+   "sprite": "r02c02"
+  },
+  {
+   "name": "crystal_blue",
+   "kind": "single",
+   "sprite": "r00c07"
+  },
+  {
+   "name": "crystal_white",
+   "kind": "single",
+   "sprite": "r00c08"
+  },
+  {
+   "name": "map_scroll",
+   "kind": "single",
+   "sprite": "r05c07"
+  }
+ ]
+}

@@ -126,15 +126,15 @@ python tools/apply_labels.py                        # Game/Assets/Art へ書き�
 
 - 作業ブランチ: `claude/2d-terraria-game-dev-e7kp4s`（main は空。main への反映はだいきの許可待ち）
 - Unity と Unity MCP はだいきのPCで導入済み（別プロジェクトで使用中）。この `Game` プロジェクトはまだ未作成。
-- `art/raw/` に全22枚そろった（だいきがブラウザでアップロード → Claudeが中身を見て改名・分類済み）:
-  player/01_player, enemies/02_enemies・03_bosses（旧ボス3体）・boss_gashadokuro_1/2・boss_yamauba_1/2・boss_gentleman_1/2・boss_squid_1（イカは1枚のみ）,
-  items/04_tools・05_materials（食べ物）・05b_materials（鉱石・インゴット等）・06_powerups・boss_drops（ボス武器＋エフェクト混在）,
-  tiles/07_tiles, furniture/08_furniture, ui/09_ui, effects/10_effects・boss_effects, backgrounds/sky_day・sky_dusk・sky_night・12_cave（背景は不透過で正常）。
-  player と 05_materials のみ切り出し確認済み。**次の作業: 残り全シートの切り出し → ラベル付け → ART_CATALOG**（だいきの了承待ち。ボスだけ先にやる案もあり）。
-  slice_config の `backgrounds/11_sky.png` 設定は空が3枚に分かれたので不要。
-- 未決定: `05_materials.png`（食べ物）と items.json の食い違い → 05b_materials（鉱石等）が届いたので、絵に合わせてデータ側を調整する方向で確認する。
-- ボス4体（がしゃどくろ / ダイオウイカ / 山姥 / 人間ではない紳士）を enemies.json に追加予定（既存3ボスと入れ替えか追加かは未決定）。
-  ボスの弾はボスシートにも入っているが、effects/boss_effects を優先して使う。
-  教訓: プレイヤー画像を添付したり「プレイヤーの◯倍」と指定すると、ChatGPTはちびキャラになる。大きさは target_height で合わせる。
-  教訓: GitHubのブラウザアップロードは1回の合計サイズに上限あり。数枚ずつに分ければ通る。
+- **素材の切り出し・ラベル付けは完了**（全24シート、455素材。一覧は `docs/ART_CATALOG.md`、不足は `MISSING_ASSETS.md`）。
+  `Game/` が無いので Unity への書き出しはまだ。PCで `python tools/apply_labels.py` → GameKit > Reimport Art → Build Animation Clips。
+  切り出し設定は `art/slice_config.json`（破片が多いシートは target_height でなく scale+gap+smooth を指定）。
+  `apply_labels.py` にグループ単位の `resize` と `fit`（タイルを16×16に合わせる）を追加した。
+- **次の作業: データを絵に合わせる**（だいきの了承待ち）
+  - enemies.json: 絵のザコは hooded_reaper / bone_wolf / lost_ghost / eyeball_bat / shadow_slime / spore_jelly / biting_flower / lantern_witch。
+    rotten_puppet・pebble_goblin・skeleton_archer は絵が無いので削除か差し替え。ボス4体（boss_gashadokuro / boss_squid / boss_yamauba / boss_gentleman）を追加。
+    既存3ボスと入れ替えか追加かは未決定。
+  - items.json: 05_materials の食べ物（food_*・fish_* など）と 04_tools の余り（staff・dagger 等）をデータに追加するか検討。
+- ボス教訓: プレイヤー画像を添付したり「プレイヤーの◯倍」と指定すると、ChatGPTはちびキャラになる。
+- GitHubのブラウザアップロードは1回の合計サイズに上限あり。数枚ずつに分ければ通る。
 - 未検証: unity-kit の C#（GameKit, Core）はコンパイル未確認。Phase 0 で確認・修正する。

@@ -1,0 +1,100 @@
+{
+ "groups": [
+  {
+   "name": "boss_mountain_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 0,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_mountain_slam",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    "r00c04",
+    "r00c05",
+    "r00c06",
+    "r00c07",
+    "r00c08",
+    "r01c00",
+    "r01c01",
+    "r01c02"
+   ]
+  },
+  {
+   "name": "boss_mountain_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": false,
+   "row": 1,
+   "cols": "3-8"
+  },
+  {
+   "name": "boss_tree_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 2,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_tree_attack",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    "r02c04",
+    "r02c05",
+    "r02c06",
+    "r02c07",
+    "r02c08",
+    "r03c00",
+    "r03c01",
+    "r03c02"
+   ]
+  },
+  {
+   "name": "boss_tree_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": false,
+   "row": 3,
+   "cols": "3-8"
+  },
+  {
+   "name": "boss_crow_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 4,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_crow_fly",
+   "kind": "anim",
+   "fps": 10,
+   "loop": true,
+   "row": 4,
+   "cols": "4-8"
+  },
+  {
+   "name": "boss_crow_dive",
+   "kind": "anim",
+   "fps": 12,
+   "loop": false,
+   "row": 5,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_crow_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": false,
+   "row": 5,
+   "cols": "4-8"
+  }
+ ]
+}

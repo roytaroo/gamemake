@@ -1,0 +1,78 @@
+{
+ "groups": [
+  {
+   "name": "fx_bone_bullet",
+   "kind": "anim",
+   "row": 0,
+   "cols": "0-1",
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "fx_purple_burst",
+   "kind": "anim",
+   "row": 0,
+   "cols": "2-6",
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "name": "fx_ink_ball",
+   "kind": "anim",
+   "row": 1,
+   "cols": "0-1",
+   "fps": 8,
+   "loop": true
+  },
+  {
+   "name": "fx_ink_splat",
+   "kind": "anim",
+   "row": 1,
+   "cols": "2-5",
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "name": "fx_broth_splash",
+   "kind": "anim",
+   "row": 2,
+   "cols": "0-2",
+   "fps": 12,
+   "loop": false
+  },
+  {
+   "name": "fx_steam",
+   "kind": "anim",
+   "row": 2,
+   "cols": "3-6",
+   "fps": 8,
+   "loop": false,
+   "pivot": "bottom"
+  },
+  {
+   "name": "fx_shadow_claw",
+   "kind": "anim",
+   "row": 3,
+   "cols": "0-2",
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "name": "fx_shadow_smoke",
+   "kind": "anim",
+   "row": 3,
+   "cols": "3-6",
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "name": "fx_ground_crack",
+   "kind": "anim",
+   "row": 4,
+   "cols": "0-3",
+   "fps": 12,
+   "loop": false,
+   "pivot": "bottom"
+  }
+ ]
+}

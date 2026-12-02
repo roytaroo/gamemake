@@ -1,0 +1,269 @@
+{
+ "groups": [
+  {
+   "name": "wood",
+   "kind": "single",
+   "sprite": "r02c00"
+  },
+  {
+   "name": "stone",
+   "kind": "single",
+   "sprite": "r00c00"
+  },
+  {
+   "name": "fiber",
+   "kind": "single",
+   "sprite": "r02c05"
+  },
+  {
+   "name": "bone",
+   "kind": "single",
+   "sprite": "r03c05"
+  },
+  {
+   "name": "leather",
+   "kind": "single",
+   "sprite": "r03c02"
+  },
+  {
+   "name": "feather",
+   "kind": "single",
+   "sprite": "r03c04"
+  },
+  {
+   "name": "ore_copper",
+   "kind": "single",
+   "sprite": "r00c02"
+  },
+  {
+   "name": "ore_iron",
+   "kind": "single",
+   "sprite": "r00c03"
+  },
+  {
+   "name": "ore_gold",
+   "kind": "single",
+   "sprite": "r00c04"
+  },
+  {
+   "name": "ore_obsidian",
+   "kind": "single",
+   "sprite": "r00c09"
+  },
+  {
+   "name": "gem_ruby",
+   "kind": "single",
+   "sprite": "r01c09"
+  },
+  {
+   "name": "gem_sapphire",
+   "kind": "single",
+   "sprite": "r01c07"
+  },
+  {
+   "name": "coal",
+   "kind": "single",
+   "sprite": "r00c01"
+  },
+  {
+   "name": "bar_copper",
+   "kind": "single",
+   "sprite": "r01c01"
+  },
+  {
+   "name": "bar_iron",
+   "kind": "single",
+   "sprite": "r01c02"
+  },
+  {
+   "name": "bar_gold",
+   "kind": "single",
+   "sprite": "r01c03"
+  },
+  {
+   "name": "bar_obsidian",
+   "kind": "single",
+   "sprite": "r01c05"
+  },
+  {
+   "name": "cloth",
+   "kind": "single",
+   "sprite": "r03c01"
+  },
+  {
+   "name": "meat_raw",
+   "kind": "single",
+   "sprite": "r05c00"
+  },
+  {
+   "name": "meat_cooked",
+   "kind": "single",
+   "sprite": "r06c00"
+  },
+  {
+   "name": "meat_burnt",
+   "kind": "single",
+   "sprite": "r05c11"
+  },
+  {
+   "name": "apple",
+   "kind": "single",
+   "sprite": "r05c03"
+  },
+  {
+   "name": "mushroom_brown",
+   "kind": "single",
+   "sprite": "r02c10"
+  },
+  {
+   "name": "mushroom_red",
+   "kind": "single",
+   "sprite": "r02c11"
+  },
+  {
+   "name": "soup",
+   "kind": "single",
+   "sprite": "r06c04"
+  },
+  {
+   "name": "potion_small",
+   "kind": "single",
+   "sprite": "r03c11"
+  },
+  {
+   "name": "potion_stamina",
+   "kind": "single",
+   "sprite": "r03c14"
+  },
+  {
+   "name": "boss_stone",
+   "kind": "single",
+   "sprite": "r04c07"
+  },
+  {
+   "name": "pu_thirsty_blood",
+   "kind": "single",
+   "sprite": "r04c10"
+  },
+  {
+   "name": "pu_golden_wings",
+   "kind": "single",
+   "sprite": "r05c13"
+  },
+  {
+   "name": "pu_watching_necklace",
+   "kind": "single",
+   "sprite": "r04c03"
+  },
+  {
+   "name": "pu_bad_chains",
+   "kind": "single",
+   "sprite": "r04c09"
+  },
+  {
+   "name": "plank",
+   "kind": "single",
+   "sprite": "r02c01"
+  },
+  {
+   "name": "stick",
+   "kind": "single",
+   "sprite": "r02c02"
+  },
+  {
+   "name": "stump",
+   "kind": "single",
+   "sprite": "r02c03"
+  },
+  {
+   "name": "spider_web",
+   "kind": "single",
+   "sprite": "r03c10"
+  },
+  {
+   "name": "snail_shell",
+   "kind": "single",
+   "sprite": "r03c07"
+  },
+  {
+   "name": "fish_bone_fish",
+   "kind": "single",
+   "sprite": "r05c01"
+  },
+  {
+   "name": "carrot",
+   "kind": "single",
+   "sprite": "r05c02"
+  },
+  {
+   "name": "grapes",
+   "kind": "single",
+   "sprite": "r05c04"
+  },
+  {
+   "name": "wheat",
+   "kind": "single",
+   "sprite": "r05c05"
+  },
+  {
+   "name": "egg",
+   "kind": "single",
+   "sprite": "r05c07"
+  },
+  {
+   "name": "milk",
+   "kind": "single",
+   "sprite": "r05c08"
+  },
+  {
+   "name": "cheese",
+   "kind": "single",
+   "sprite": "r05c09"
+  },
+  {
+   "name": "bread",
+   "kind": "single",
+   "sprite": "r05c10"
+  },
+  {
+   "name": "skewer",
+   "kind": "single",
+   "sprite": "r06c01"
+  },
+  {
+   "name": "grilled_fish",
+   "kind": "single",
+   "sprite": "r06c02"
+  },
+  {
+   "name": "stew",
+   "kind": "single",
+   "sprite": "r06c03"
+  },
+  {
+   "name": "porridge",
+   "kind": "single",
+   "sprite": "r06c05"
+  },
+  {
+   "name": "pie",
+   "kind": "single",
+   "sprite": "r06c06"
+  },
+  {
+   "name": "custard",
+   "kind": "single",
+   "sprite": "r06c07"
+  },
+  {
+   "name": "pancakes",
+   "kind": "single",
+   "sprite": "r06c08"
+  },
+  {
+   "name": "pudding_pot",
+   "kind": "single",
+   "sprite": "r06c09"
+  }
+ ]
+}

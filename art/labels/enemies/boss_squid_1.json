@@ -1,0 +1,37 @@
+{
+ "groups": [
+  {
+   "name": "boss_squid_idle",
+   "kind": "anim",
+   "fps": 6,
+   "loop": true,
+   "row": 0,
+   "cols": "0-2"
+  },
+  {
+   "name": "boss_squid_ink",
+   "kind": "anim",
+   "fps": 10,
+   "loop": false,
+   "frames": [
+    "r00c03",
+    "r02c01",
+    "r02c02",
+    "r02c03"
+   ]
+  },
+  {
+   "name": "boss_squid_death",
+   "kind": "anim",
+   "fps": 8,
+   "loop": true,
+   "row": 1,
+   "cols": "0-3"
+  },
+  {
+   "name": "boss_squid_hurt",
+   "kind": "single",
+   "sprite": "r02c00"
+  }
+ ]
+}
